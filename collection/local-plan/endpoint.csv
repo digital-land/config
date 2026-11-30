@@ -37,7 +37,7 @@ fc5c2dc565e53bf744d78f5f4b18c4435d6a021255bcd6cc764c34c66396974d,https://www.ros
 9a89796048a73a51c80d13fd5ae5a40776c5162e14cb1d1070d7592eee5e995e,https://next.shropshire.gov.uk/media/svhdlpge/local-plan-timetable.csv,,,2026-05-14,2026-05-14,2026-11-03
 2467af5d0cc07c4bfc9bda6405c079fb01654054e54fd38461d5e6609d992259,https://www.rushmoor.gov.uk/newlocalplan/csvdatasheet,,,2026-05-19,2026-05-18,
 e7aae2419ed58cc5cddd979e1c6f81da67cc82acda395208557fcdbc4eb078f8,https://www.rushmoor.gov.uk/newlocalplan/csvtimetable,,,2026-05-19,2026-05-18,
-1c7866d7ddc76e79cc9986831ce4d26cc78e807a4b54dfc2bd13c61091dc24b3,https://next.shropshire.gov.uk/media/vlifnzcr/local-plan.csv,,,2026-05-20,2026-05-14,
+1c7866d7ddc76e79cc9986831ce4d26cc78e807a4b54dfc2bd13c61091dc24b3,https://next.shropshire.gov.uk/media/vlifnzcr/local-plan.csv,,,2026-05-20,2026-05-14,2026-11-30
 3fc8fdd477fd5244447327b25c17202daef30e7bb416d8cc030784b506176db1,https://www.ribblevalley.gov.uk/downloads/file/5260/ribble-valley-local-plan-timetable-csv-data,,,2026-05-20,2026-05-20,
 0c9d5030bdfecb9d72cab3695bc2bc2e4a33f1bcb66a7d20c62711400211e64f,https://www.scilly.gov.uk/sites/default/files/planning-apps/IoS%20Plan%20Timetable%202026.csv,,,2026-05-27,2026-05-27,2026-09-29
 3237fccbbbc1eb796d612db24da99e6e02a9522d068ee8c4aa7b2dbfe0abc75f,https://www.scilly.gov.uk/sites/default/files/planning-apps/waste-plan.xlsx,,,2026-05-27,2026-05-27,
@@ -355,3 +355,4 @@ b8ad772b2c8fb02612981888afbb8d6615e2fd177148002334d41a08dd6cd453,https://localpl
 944137d255398ae995a6c3b16715c22fcaaba209219d0024f9311684543790f5,https://www.wokingham.gov.uk/sites/wokingham/files/2026-07/Local_Plan_Data_CSV.csv,,,2026-11-26,2026-11-26,
 c4e8c8146a4238f5b63e3b9a256881fc141ce5141d2e30e72164a0f79d13f0f3,https://www.warrington.gov.uk/sites/default/files/2026-11/the-warrington-local-plan-timetable-November-2026.csv,,,2026-11-26,2026-11-26,
 d389ef404defd62e3578a34ced1345dec0e543a1688b33e52de298be85c04508,https://www.wokingham.gov.uk/sites/wokingham/files/2026-11/Local_Plan_2045_Timetable_CSV.csv,,,2026-11-26,2026-11-26,
+e72ed3e2d2853da2227793e6fdcbc0ff3ba44b23e629a62ce3df340404dad082,https://next.shropshire.gov.uk/media/isclfp4c/open-government-local-plan-data.csv,,,2026-11-30,2026-11-30,
