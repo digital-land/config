@@ -48,6 +48,7 @@ tree,7002279639,7002279639,local-authority:CAB
 tree,7002279711,7002279712,local-authority:CAB
 tree,7002279717,7002279718,local-authority:CAB
 tree,7002279844,7002279844,local-authority:CAB
+tree,7002281976,7002281976,local-authority:CAB
 tree,7002101556,7002103184,local-authority:CAS
 tree,7002227263,7002227347,local-authority:CAS
 tree,7002217905,7002224425,local-authority:CLD
@@ -351,6 +352,7 @@ tree-preservation-order,7001137786,7001137786,local-authority:CAB
 tree-preservation-order,7001138342,7001138343,local-authority:CAB
 tree-preservation-order,7001146731,7001146733,local-authority:CAB
 tree-preservation-order,7001151960,7001151961,local-authority:CAB
+tree-preservation-order,7001152040,7001152040,local-authority:CAB
 tree-preservation-order,7001056119,7001056536,local-authority:CAS
 tree-preservation-order,7001067889,7001067890,local-authority:CAS
 tree-preservation-order,7001126419,7001126423,local-authority:CAS
@@ -838,5 +840,3 @@ tree-preservation-zone,19157175,19158150,national-park-authority:Q72617158
 tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
-tree,7002281976,7002281976,local-authority:CAB
-tree-preservation-order,7001152040,7001152040,local-authority:CAB
