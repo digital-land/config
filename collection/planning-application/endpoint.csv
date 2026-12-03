@@ -8,4 +8,5 @@ ad136cda0146efe5f810a5ae83ae276f91cab89b528233e73068459383f03fa3,https://www.adu
 e3369be4d79fa53896d105f012a79b880d0e829874f173cdae079e1bef14b978,https://opendata.camden.gov.uk/resource/2eiu-s2cw.geojson?$limit=80000,,,2025-03-31,,
 27e807c06b73bad99efb5d733a1a57aa0ef20d142e0436d6bd0d76f3c9bd31a5,https://dataset-editor.development.planning.data.gov.uk/dataset/design-code-status.csv,,,2025-04-08,2025-04-08,2025-04-11
 b09a8897b5cfc9bac058b819ea2e0edbc4163bc9637a8f93e5d8590210ffd079,https://dataset-editor.planning.data.gov.uk/dataset/planning-application-type.csv,,,2025-04-11,2025-04-11,
-53662586b6aaf407bceefc45484ae4f9cb99ace09c3e742d95f16b8e9840d6d0,https://raw.githubusercontent.com/digital-land/planning-condition-data/refs/heads/main/data/doncaster-2024-planning-applications.csv,,,2025-06-20,2025-06-20,
+53662586b6aaf407bceefc45484ae4f9cb99ace09c3e742d95f16b8e9840d6d0,https://raw.githubusercontent.com/digital-land/planning-condition-data/refs/heads/main/data/doncaster-2024-planning-applications.csv,,,2025-06-20,2025-06-20,2026-12-03
+bfb8d1c39a4d9a4582da48d421c8f1a68308524a42ff5eea6bbf507a9fa25021,https://raw.githubusercontent.com/digital-land/collection-datastore/refs/heads/main/planning-application/doncaster-2024-planning-applications.csv,,,2026-12-03,2026-12-03,

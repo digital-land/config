@@ -1,2 +1,3 @@
 endpoint,endpoint-url,parameters,plugin,entry-date,start-date,end-date
-4bec82f3f69fd3d22dbf3e99f818715956b534b1163d1718e573daba63c0108f,https://raw.githubusercontent.com/digital-land/local-area-requirements-collection/main/data/local-area-requirements.csv,,,2024-07-11,2024-07-10,
+4bec82f3f69fd3d22dbf3e99f818715956b534b1163d1718e573daba63c0108f,https://raw.githubusercontent.com/digital-land/local-area-requirements-collection/main/data/local-area-requirements.csv,,,2024-07-11,2024-07-10,2026-12-03
+8dc85f32bee87e179bda19eb24646df48c3037b9486a5e7339d9f077857b4014,https://raw.githubusercontent.com/digital-land/collection-datastore/refs/heads/main/local-area-requirements/local-area-requirements.csv,,,2026-12-03,2026-12-03,

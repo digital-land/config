@@ -1,3 +1,4 @@
 endpoint,endpoint-url,parameters,plugin,entry-date,start-date,end-date
 6c2a56e729c027a625521b0490528e92391e6ecc5c449fa6baf16b5fcc549791,https://github.com/digital-land/educational-establishments-data-collection/raw/main/data/edubasealldata.csv,,,2024-07-25,,2025-09-19
-42fc731caeea94959a5b837bc931d59a98bbcbfea06a8c73a1efa64003b8f812,https://raw.githubusercontent.com/digital-land/educational-establishments-data-collection/refs/heads/main/data/versions/edubasealldata20250909.csv,,,2025-09-19,2025-09-11,
+42fc731caeea94959a5b837bc931d59a98bbcbfea06a8c73a1efa64003b8f812,https://raw.githubusercontent.com/digital-land/educational-establishments-data-collection/refs/heads/main/data/versions/edubasealldata20250909.csv,,,2025-09-19,2025-09-11,2026-12-03
+fa8e8c603d5c5f9cba30252ee4fb2f765792daea02e7cfeab86e0162e16359d3,https://raw.githubusercontent.com/digital-land/collection-datastore/refs/heads/main/educational-establishment/versions/edubasealldata20250909.csv,,,2026-12-03,2026-12-03,
