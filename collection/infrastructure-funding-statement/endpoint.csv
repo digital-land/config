@@ -1,5 +1,5 @@
 endpoint,endpoint-url,parameters,plugin,entry-date,start-date,end-date
-1b70255ed4436e67e6c7a805c58eeaa1d941ce5cbb1a52ba3ce6dcd3d5ea6481,https://raw.githubusercontent.com/digital-land/infrastructure-funding-statement-collection/main/data/infrastructure-funding-statement.csv,,,2021-03-24,,
+1b70255ed4436e67e6c7a805c58eeaa1d941ce5cbb1a52ba3ce6dcd3d5ea6481,https://raw.githubusercontent.com/digital-land/infrastructure-funding-statement-collection/main/data/infrastructure-funding-statement.csv,,,2021-03-24,,2026-12-03
 006a45b593a03962463e446f2b307262111ffca242b03bfebf131d12c11e0ad4,https://www.kent.gov.uk/__data/assets/pdf_file/0010/116668/KCC-Infrastructure-Funding-Statement-2019-2020.pdf,,,2021-10-07,,2025-07-07
 0361ecdc4ae9068421f26514c9cb4a09ef237d6500a6d5cb34fc5c8f6e4e65ee,https://www.west-norfolk.gov.uk/download/downloads/id/5822/cil_annual_financial_report_2018-2019.pdf,,,2021-10-07,2019-12-31,2025-07-07
 06504c79a74a5ffbdf2b865b61760dbf24102118099320efab5449846a1c7a45,https://www.leicester.gov.uk/media/tyoazi3g/lcc-infrastructure-funding-statement-2019-20.pdf,,,2021-10-07,,2025-07-07
@@ -225,3 +225,4 @@ d2cb5151f6fa80752612cda937a5f3903464406a23cee44504bf6384fbd70ec4,https://www.eas
 a4a0274f75e32fd9a867d8b39962c85b6df5f88ef3f5bd9c1069ba267b181045,https://www.oxford.gov.uk/downloads/file/4690/infrastructure-funding-statements,,,2026-07-30,2026-07-30,
 f596f210054e322beb8a10312b4102cadc13b7659ec6a3c8e46ecf2c68470db2,https://www.stalbans.gov.uk/sites/default/files/attachments/PlanningPolicy2/DS/infrastructure-funding-statement.csv,,,2026-09-18,2026-09-18,
 0049eb4a8a5441692e84d97d22dcbd1355855b4cffd8f84e741ab64a64cca726,https://www.blackburn.gov.uk/sites/default/files/2026-08/Infrastructure%20Funding%20Statement.csv,,,2026-09-24,2026-09-24,
+90abcc073e6308ad5df49b7ba13d4fcfe0b076a2081139d589aa49935cd8de59,https://raw.githubusercontent.com/digital-land/collection-datastore/refs/heads/main/infrastructure-funding-statement/infrastructure-funding-statement.csv,,,2026-12-03,2026-12-03,
