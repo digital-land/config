@@ -672,6 +672,7 @@ local-plan,4220699,4220699,local-authority:CHT
 local-plan,4220239,4220240,local-authority:CHW
 local-plan,4220702,4220702,local-authority:CHW
 local-plan,4221002,4221004,local-authority:CHW
+local-plan,4221214,4221225,local-authority:CHW
 local-plan,4220025,4220025,local-authority:CLD
 local-plan,4220218,4220218,local-authority:CLD
 local-plan,4220691,4220691,local-authority:CLD
@@ -1659,7 +1660,7 @@ local-plan-housing,1100096,1100096,national-park-authority:Q72617784
 local-plan-housing,1100194,1100194,national-park-authority:Q72617890
 local-plan-housing,1100199,1100199,national-park-authority:Q72617988
 minerals-plan,530001,530002,local-authority:BKM
-minerals-plan,530085,530087,local-authority:CHW
+minerals-plan,530085,530099,local-authority:CHW
 minerals-plan,530008,530010,local-authority:CMA
 minerals-plan,530011,530011,local-authority:CON
 minerals-plan,530015,530015,local-authority:DEV
@@ -2804,7 +2805,7 @@ supplementary-plan,550019,550019,local-authority:LCE
 supplementary-plan,550004,550004,local-authority:NET
 waste-plan,540005,540006,local-authority:BKM
 waste-plan,540012,540012,local-authority:BRD
-waste-plan,540091,540093,local-authority:CHW
+waste-plan,540091,540105,local-authority:CHW
 waste-plan,540016,540018,local-authority:CMA
 waste-plan,540023,540023,local-authority:DEV
 waste-plan,540025,540025,local-authority:DUR
@@ -2863,6 +2864,3 @@ waste-plan,540062,540062,local-planning-group:STE-STS
 waste-plan,540065,540067,local-planning-group:SWD-WIL
 waste-plan,540083,540085,national-park-authority:Q72617988
 waste-plan-boundary,580000,580047,government-organisation:D1342
-local-plan,4221214,4221225,local-authority:CHW
-minerals-plan,530088,530099,local-authority:CHW
-waste-plan,540094,540105,local-authority:CHW
