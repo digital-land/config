@@ -164,6 +164,11 @@ jobs:
         timeout-minutes: 10
         run: python .github/scripts/retire-mhclg-ca-data.py
 
+      - name: Retire MHCLG CA endpoints whose entities are all redirected
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: python .github/scripts/retire-redirected-mhclg-ca-data.py
+
       - name: Retire MHCLG plan data
         if: ${{ !cancelled() }}
         timeout-minutes: 10
