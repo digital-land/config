@@ -843,3 +843,7 @@ tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
 tree,7002281977,7002281990,national-park-authority:Q27159704
 tree,7002281991,7002281995,local-authority:SLF
 tree-preservation-zone,19224755,19224767,national-park-authority:Q27159704
+tree-preservation-order,7001152041,7001152054,local-authority:BST
+tree,7002281996,7002281997,local-authority:SCA
+tree-preservation-order,7001152055,7001152056,local-authority:SCA
+tree,7002281998,7002282011,local-authority:BST
