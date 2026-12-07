@@ -129,3 +129,44 @@ b0f607a7d81584dcaab128c8e891d7ecc224be19d3297785ccb1abc8a30b98cf,410,,LPA asked 
 6bc4962317340f4866b2c1d66e0ed940a0af54e57975cc5ca7ea3bbaf9516fd8,410,,LPA asked to retire NUN old resources DLSD-3271
 2d9d472866c26d995c8055c528f427deeff3123e82cab23b8df1976487386a65,410,,LPA asked to retire NUN old resources DLSD-3271
 60b8ac462544709005df52aa085f15baad4cbba799e64dcd6c763eed05a5fb2d,410,,returning zero entities
+d79c490435b91e86940c51deec9f84dad387fabca909dfeddf4f478c7b737ab5,410,,Retire resources from ended endpoints - local-authority:BEN
+baafd7f0feea44f6e1c3e39392cca1cc2ded0e1e9c265a645911a1fe83d3cb30,410,,Retire resources from ended endpoints - local-authority:BEN
+a2751587f6c9df3a75ff4058b9460d616a0e533640684659662057a89217d8b2,410,,Retire resources from ended endpoints - local-authority:BEN
+74c7b0f00404598a9a822077017d74ac25cbbfdbce2166986d805e62a8350d58,410,,Retire resources from ended endpoints - local-authority:BEN
+5ca131311b14ad652e5d86358164f11e6b3a3728cebb6493d17aee5ca5482e57,410,,Retire resources from ended endpoints - local-authority:BEN
+85d4060574f804668d6f5a2b808e69d62b2ff5ad2b4ef29a4c690634ed24e122,410,,Retire resources from ended endpoints - local-authority:BEN
+9ee698608d8c7dcad9d872d2e109b28a00e577e100a53fc7f2e46a81c8a126e3,410,,Retire resources from ended endpoints - local-authority:GLA
+86dee119f806d0c7f62295e6aae502851827e848202c4e43e833126ed62773db,410,,Retire resources from ended endpoints - local-authority:GLA
+53ff7410d03797e7747d4df128ca450bbe808f4eacc79d0e2d18623ab4a99554,410,,Retire resources from ended endpoints - local-authority:GLA
+3b74c224c8944c3a9b3a4c660de3cb63865154dcb986ef79a7590ef43a14df3a,410,,Retire resources from ended endpoints - local-authority:HAS
+1cad6ae285fdfffe5b6545615dc4cbff0c732d1d8a8ee9347464cc92bec3feee,410,,Retire resources from ended endpoints - local-authority:HAS
+03bebd75a639c57ad0917f35e617aefa36919656a6b5412db73b0cbc3e383d55,410,,Retire resources from ended endpoints - local-authority:HAS
+9910dd4103ad4bbffccde59fb625d80a09c83657cb0444afa08725ed48746097,410,,Retire resources from ended endpoints - local-authority:SFT
+5e95022136365eb1da5ea73518fdff719cd69941cd622f36b62ffe9b1e1dad68,410,,Retire resources from ended endpoints - local-authority:SFT
+9a3ad29f571004785999d4d310a16ee47c6e318c628ec504f3740c2a781f0a1a,410,,Retire resources from ended endpoints - local-authority:SFT
+0625b56e7da06f2cd34c71c4baf17ac0e00f92762e9a64c78b02e52783a5af1e,410,,Retire resources from ended endpoints - local-authority:SFT
+f477f2e2efc3c947389a9549b335488891d64585bd538754f64e7160db9ce25d,410,,Retire resources from ended endpoints - local-authority:GAT
+cc670f5aa877b66a1dbe21efe8a4a0cad0051c937d5fd63b07b622b7e2cb51b9,410,,Retire resources from ended endpoints - local-authority:GAT
+becc2c28d541aa411702272ca66bc1fc3440fbd1916fee794efa830d9241c970,410,,Retire resources from ended endpoints - local-authority:GAT
+97875b7df30743cbe4c12bfb94057e1ad74ab97edcfa7b311cc25ab6e0c0cc1a,410,,Retire resources from ended endpoints - local-authority:GAT
+aaae38ed38d2ca42ddca6006b06f3a349c34bbc1bfaf3251dc683ee4d1628c99,410,,Retire resources from ended endpoints - local-authority:NEL
+23e2030d4813973754375521a884dc329258039b28a947de1c0c18bfed6d9172,410,,Retire resources from ended endpoints - local-authority:NEL
+1b8db49b8bd431174949d7da90db2e56c498ea5bde9a56ce7cbac149c3f407dd,410,,Retire resources from ended endpoints - local-authority:NEL
+ccd31a184d0dd86b1629687b16dd779f08f7fe591741780e25db709fd059bb5b,410,,Retire resources from ended endpoints - local-authority:HNS
+82ad55785f8d175c39a93d6db74a54f345651579d8c18b9ac551d2caead98057,410,,Retire resources from ended endpoints - local-authority:UTT
+d498e52ef102135bf482d2e56590af549373496fcfd47a53ecd7d616789fd42f,410,,Retire resources from ended endpoints - local-authority:SUR
+a08a14445fb6c748bfb035a9f8ba40285af8862357a70cfacf14ad1db74b87d7,410,,Retire resources from ended endpoints - local-authority:SUR
+84fa1cddc55bfcc78ea57e9695adef175ed9ddd8013e2be98a473eb5b990b0aa,410,,Retire resources from ended endpoints - local-authority:SUR
+82f630980e6dea13040c8bc2d88ba17f88ecfe7278ad25eabb51a88c33c6fb2d,410,,Retire resources from ended endpoints - local-authority:SUR
+705244ed58e47eb7fff854b8baf7328be78e0ac976e03fe790631221489c575d,410,,Retire resources from ended endpoints - local-authority:SUR
+63e6008cc6e1164ffc50a1c54dab61a1c4bc4b7ed0b0967fd4550d6e6a83eb8d,410,,Retire resources from ended endpoints - local-authority:SUR
+4c833735273c9e52b2ce3fe4c2463fdfc62dde0b1b108f2757e2c337844962d2,410,,Retire resources from ended endpoints - local-authority:SUR
+12501c7058406c09e57f4911bf03c4281286df4212af715a4978f2d7cb4fad89,410,,Retire resources from ended endpoints - local-authority:SUR
+a9fa177888344fa8a83112bd9e613373907f144d3ae2a2d04025f2f4709dda62,410,,Retire resources from ended endpoints - local-authority:TOB
+88e6e104cb12ae512ee7b6b1d83e494e61e9b727e75f4c1bbabee745ad07df2d,410,,Retire resources from ended endpoints - local-authority:TOB
+34240c200237cd3ba15eb0bd8feb8ac18a4c76afa82d08d6c88bc87f560a099b,410,,Retire resources from ended endpoints - local-authority:TOB
+2457750c57579f594e7150db97950de0e1e16e8d6f7d2cc9aaa1214aca94ed56,410,,Retire resources from ended endpoints - local-authority:TOB
+db89cf40dc2677f83cdb87c30dcda74a779d9ebd6da1475f331fa47e5936b017,410,,Retire resources from ended endpoints - local-authority:WOC
+9a88489e90b34e6a1ad7f9875953f7523bea5377e38fd709957097a4d5dbe513,410,,Retire resources from ended endpoints - local-authority:WOC
+89732ebd34c83b45da34ab219524890ca6e156d6b41af40693c0c38735dfb7d1,410,,Retire resources from ended endpoints - local-authority:HAS
+a05fd92d1c59e7ef4eaa410a368ef3eb9e5e740c94c71990223cc14f37201042,410,,Retire resources from ended endpoints - local-authority:HAS
