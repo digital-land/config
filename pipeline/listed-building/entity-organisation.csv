@@ -79,6 +79,8 @@ listed-building-outline,42251554,42251567,local-authority:DST
 listed-building-outline,42251583,42251604,local-authority:DST
 listed-building-outline,42251622,42251624,local-authority:DST
 listed-building-outline,42251630,42251636,local-authority:DST
+listed-building-outline,42252167,42252187,local-authority:DST
+listed-building-outline,42255401,42255415,local-authority:DST
 listed-building-outline,42159658,42160583,local-authority:ECA
 listed-building-outline,42172727,42173711,local-authority:ECA
 listed-building-outline,42189814,42189814,local-authority:ECA
@@ -373,6 +375,7 @@ listed-building-outline,42158615,42158730,local-authority:WFT
 listed-building-outline,42172682,42172726,local-authority:WFT
 listed-building-outline,42251392,42251392,local-authority:WFT
 listed-building-outline,42189597,42189813,local-authority:WOT
+listed-building-outline,42252188,42255400,local-authority:WOX
 listed-building-outline,42139053,42140877,local-authority:WRL
 listed-building-outline,42150200,42150201,local-authority:WRL
 listed-building-outline,42224955,42224969,local-authority:WRL
@@ -514,6 +517,3 @@ listed-building-outline,42158530,42158530,national-park-authority:Q72617890
 listed-building-outline,42236921,42239764,national-park-authority:Q72617988
 listed-building-outline,42251535,42251537,national-park-authority:Q72617988
 locally-listed-building,41100001,41100448,local-authority:CAT
-listed-building-outline,42252167,42252187,local-authority:DST
-listed-building-outline,42252188,42255400,local-authority:WOX
-listed-building-outline,42255401,42255415,local-authority:DST

@@ -72,6 +72,7 @@ developer-agreement,4602279,4602648,local-authority:GRE
 developer-agreement,4607774,4608374,local-authority:HAA
 developer-agreement,4602660,4602712,local-authority:HAL
 developer-agreement,4611765,4611835,local-authority:HAL
+developer-agreement,4613659,4613667,local-authority:HAL
 developer-agreement,4600688,4600710,local-authority:HAO
 developer-agreement,4608632,4608644,local-authority:HAO
 developer-agreement,4601018,4601023,local-authority:HAT
@@ -206,6 +207,7 @@ developer-agreement-contribution,4319058,4321377,local-authority:HAA
 developer-agreement-contribution,4327296,4327334,local-authority:HAA
 developer-agreement-contribution,4304138,4304205,local-authority:HAL
 developer-agreement-contribution,4332288,4332413,local-authority:HAL
+developer-agreement-contribution,4340160,4340172,local-authority:HAL
 developer-agreement-contribution,4303889,4303938,local-authority:HAO
 developer-agreement-contribution,4327093,4327093,local-authority:HAO
 developer-agreement-contribution,4307242,4307258,local-authority:HAT
@@ -329,6 +331,7 @@ developer-agreement-transaction,4401834,4402646,local-authority:GRE
 developer-agreement-transaction,4420184,4422224,local-authority:HAA
 developer-agreement-transaction,4404094,4404243,local-authority:HAL
 developer-agreement-transaction,4435242,4435616,local-authority:HAL
+developer-agreement-transaction,4452379,4452434,local-authority:HAL
 developer-agreement-transaction,4405932,4406058,local-authority:HAT
 developer-agreement-transaction,4403466,4404093,local-authority:HRT
 developer-agreement-transaction,4400373,4400515,local-authority:IOW
@@ -385,6 +388,3 @@ developer-agreement-transaction,4401339,4401468,national-park-authority:Q7261715
 developer-agreement-transaction,4415906,4416121,national-park-authority:Q72617158
 developer-agreement-transaction,4424609,4424617,national-park-authority:Q72617669
 developer-agreement-transaction,4429340,4429359,national-park-authority:Q72617669
-developer-agreement,4613659,4613667,local-authority:HAL
-developer-agreement-transaction,4452379,4452434,local-authority:HAL
-developer-agreement-contribution,4340160,4340172,local-authority:HAL

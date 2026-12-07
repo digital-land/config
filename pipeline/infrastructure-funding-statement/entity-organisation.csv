@@ -1,4 +1,5 @@
 dataset,entity-minimum,entity-maximum,organisation
+infrastructure-funding-statement,8100411,8100411,government-organisation:D1342
 infrastructure-funding-statement,8100158,8100158,local-authority:ADU
 infrastructure-funding-statement,8100250,8100250,local-authority:ADU
 infrastructure-funding-statement,8100251,8100251,local-authority:ALL
@@ -367,4 +368,3 @@ infrastructure-funding-statement,8100116,8100116,local-authority:WSK
 infrastructure-funding-statement,8100150,8100150,local-authority:WSX
 infrastructure-funding-statement,8100157,8100157,national-park-authority:Q20198711
 infrastructure-funding-statement,8100009,8100009,national-park-authority:Q72617158
-infrastructure-funding-statement,8100411,8100411,government-organisation:D1342

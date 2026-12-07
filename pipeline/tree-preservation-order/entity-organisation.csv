@@ -41,6 +41,7 @@ tree,7002268971,7002268971,local-authority:BST
 tree,7002279609,7002279612,local-authority:BST
 tree,7002279845,7002279846,local-authority:BST
 tree,7002281970,7002281970,local-authority:BST
+tree,7002281998,7002282011,local-authority:BST
 tree,7002000000,7002006551,local-authority:BUC
 tree,7002079306,7002080344,local-authority:BUC
 tree,7002263288,7002268941,local-authority:CAB
@@ -205,6 +206,7 @@ tree,7002279716,7002279716,local-authority:SCA
 tree,7002279835,7002279836,local-authority:SCA
 tree,7002281911,7002281913,local-authority:SCA
 tree,7002281971,7002281971,local-authority:SCA
+tree,7002281996,7002281997,local-authority:SCA
 tree,7002133733,7002138526,local-authority:SFT
 tree,7002100716,7002101488,local-authority:SGC
 tree,7002118169,7002123481,local-authority:SGC
@@ -217,6 +219,7 @@ tree,7002248345,7002248349,local-authority:SLF
 tree,7002254507,7002254507,local-authority:SLF
 tree,7002279719,7002279719,local-authority:SLF
 tree,7002281972,7002281972,local-authority:SLF
+tree,7002281991,7002281995,local-authority:SLF
 tree,7002185358,7002185657,local-authority:SPE
 tree,7002083107,7002087725,local-authority:SST
 tree,7002096864,7002096871,local-authority:SST
@@ -293,6 +296,7 @@ tree,7002171867,7002173959,national-park-authority:Q27159704
 tree,7002279653,7002279671,national-park-authority:Q27159704
 tree,7002279681,7002279691,national-park-authority:Q27159704
 tree,7002279699,7002279699,national-park-authority:Q27159704
+tree,7002281977,7002281990,national-park-authority:Q27159704
 tree,7002126765,7002129340,national-park-authority:Q72617158
 tree,7002254179,7002254503,national-park-authority:Q72617988
 tree-preservation-order,7001093454,7001093641,local-authority:ADU
@@ -338,6 +342,7 @@ tree-preservation-order,7001129842,7001129842,local-authority:BST
 tree-preservation-order,7001137778,7001137781,local-authority:BST
 tree-preservation-order,7001151957,7001151958,local-authority:BST
 tree-preservation-order,7001152038,7001152038,local-authority:BST
+tree-preservation-order,7001152041,7001152054,local-authority:BST
 tree-preservation-order,7001000307,7001000539,local-authority:BUC
 tree-preservation-order,7001022173,7001023959,local-authority:BUC
 tree-preservation-order,7001057441,7001058416,local-authority:CAB
@@ -501,6 +506,7 @@ tree-preservation-order,7001146734,7001146734,local-authority:SCA
 tree-preservation-order,7001151959,7001151959,local-authority:SCA
 tree-preservation-order,7001151963,7001151963,local-authority:SCA
 tree-preservation-order,7001152037,7001152037,local-authority:SCA
+tree-preservation-order,7001152055,7001152056,local-authority:SCA
 tree-preservation-order,7001066043,7001066315,local-authority:SFT
 tree-preservation-order,7001067887,7001067888,local-authority:SFT
 tree-preservation-order,7001055060,7001056068,local-authority:SGC
@@ -836,14 +842,8 @@ tree-preservation-zone,19153301,19153564,local-authority:WSM
 tree-preservation-zone,19168416,19169313,national-park-authority:Q27159704
 tree-preservation-zone,19186029,19186030,national-park-authority:Q27159704
 tree-preservation-zone,19216587,19216604,national-park-authority:Q27159704
+tree-preservation-zone,19224755,19224767,national-park-authority:Q27159704
 tree-preservation-zone,19157175,19158150,national-park-authority:Q72617158
 tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
-tree,7002281977,7002281990,national-park-authority:Q27159704
-tree,7002281991,7002281995,local-authority:SLF
-tree-preservation-zone,19224755,19224767,national-park-authority:Q27159704
-tree-preservation-order,7001152041,7001152054,local-authority:BST
-tree,7002281996,7002281997,local-authority:SCA
-tree-preservation-order,7001152055,7001152056,local-authority:SCA
-tree,7002281998,7002282011,local-authority:BST
