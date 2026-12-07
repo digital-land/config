@@ -17,9 +17,10 @@ assignees: ''
 - [ ] Data Design create the specification markdown in the [Specification repo](https://github.com/digital-land/specification/tree/main/content/dataset)
 - [ ] Data Manager reviews the dataset, specification and confirm this is ready to be added - adds any advice around column mappings etc
 - [ ] Create the Collection and Pipeline created in the Config Repo (only if a new collection)
-- [ ] Update the specification to include the collection in the Markdown file (this adds it to Airflow)
+- [ ] Update the specification to include the collection in the Markdown file
+- [ ] Update the dataset-config.csv in the pipeline folder in config (this adds it to Airflow)
 - [ ] Add the dataset to the [provision rule](https://github.com/digital-land/specification/blob/main/content/provision-rule.csv) table
-- [ ] Add the initial endpoint for the dataset using the add-data process
+- [ ] Add the initial endpoint for the dataset using the Manage process
 - [ ] Confirm the new collection is visible in Airflow
 - [ ] Run Airflow dag in development and validate a successful run
 - [ ] Share the collection results with Data Design for accuracy checks
