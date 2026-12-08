@@ -363,6 +363,7 @@ tree-preservation-order,7001067889,7001067890,local-authority:CAS
 tree-preservation-order,7001126419,7001126423,local-authority:CAS
 tree-preservation-order,7001000540,7001000843,local-authority:CAT
 tree-preservation-order,7001053771,7001054527,local-authority:CBF
+tree-preservation-order,7001152057,7001152605,local-authority:CHT
 tree-preservation-order,7001094849,7001095398,local-authority:CLD
 tree-preservation-order,7001137788,7001138326,local-authority:CLD
 tree-preservation-order,7001146554,7001146730,local-authority:CLD
@@ -619,6 +620,7 @@ tree-preservation-zone,19159896,19159907,local-authority:CAS
 tree-preservation-zone,19187570,19187573,local-authority:CAS
 tree-preservation-zone,19213989,19213991,local-authority:CAS
 tree-preservation-zone,19108163,19109735,local-authority:CAT
+tree-preservation-zone,19224768,19225049,local-authority:CHT
 tree-preservation-zone,19174676,19176077,local-authority:CLD
 tree-preservation-zone,19185858,19186006,local-authority:CLD
 tree-preservation-zone,19188224,19188313,local-authority:CLD
@@ -847,5 +849,3 @@ tree-preservation-zone,19157175,19158150,national-park-authority:Q72617158
 tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
-tree-preservation-order,7001152057,7001152605,local-authority:CHT
-tree-preservation-zone,19224768,19225049,local-authority:CHT
