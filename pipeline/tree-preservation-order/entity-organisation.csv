@@ -220,6 +220,7 @@ tree,7002254507,7002254507,local-authority:SLF
 tree,7002279719,7002279719,local-authority:SLF
 tree,7002281972,7002281972,local-authority:SLF
 tree,7002281991,7002281995,local-authority:SLF
+tree,7002282012,7002282012,local-authority:SLF
 tree,7002185358,7002185657,local-authority:SPE
 tree,7002083107,7002087725,local-authority:SST
 tree,7002096864,7002096871,local-authority:SST
@@ -508,6 +509,7 @@ tree-preservation-order,7001151959,7001151959,local-authority:SCA
 tree-preservation-order,7001151963,7001151963,local-authority:SCA
 tree-preservation-order,7001152037,7001152037,local-authority:SCA
 tree-preservation-order,7001152055,7001152056,local-authority:SCA
+tree-preservation-order,7001152606,7001153862,local-authority:SEV
 tree-preservation-order,7001066043,7001066315,local-authority:SFT
 tree-preservation-order,7001067887,7001067888,local-authority:SFT
 tree-preservation-order,7001055060,7001056068,local-authority:SGC
@@ -763,6 +765,7 @@ tree-preservation-zone,19163136,19163345,local-authority:SCA
 tree-preservation-zone,19187515,19187515,local-authority:SCA
 tree-preservation-zone,19188918,19188928,local-authority:SCA
 tree-preservation-zone,19224719,19224727,local-authority:SCA
+tree-preservation-zone,19225050,19226184,local-authority:SEV
 tree-preservation-zone,19158151,19158628,local-authority:SFT
 tree-preservation-zone,19150455,19150815,local-authority:SGC
 tree-preservation-zone,19156240,19156963,local-authority:SGC
@@ -849,6 +852,3 @@ tree-preservation-zone,19157175,19158150,national-park-authority:Q72617158
 tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
-tree,7002282012,7002282012,local-authority:SLF
-tree-preservation-order,7001152606,7001153862,local-authority:SEV
-tree-preservation-zone,19225050,19226184,local-authority:SEV
