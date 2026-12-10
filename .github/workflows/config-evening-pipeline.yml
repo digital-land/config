@@ -293,6 +293,9 @@ jobs:
           role-to-assume: ${{ secrets.DEPLOY_AWS_ROLE_ARN }}
           aws-region: eu-west-2
 
+      - name: Remove endpoints not enabled in ${{ matrix.environment }}
+        run: python3 .github/scripts/filter_endpoints_for_environment.py --environment ${{ matrix.environment }}
+
       - name: Save to S3
         if: ${{ env.WRITES_ENABLED == 'true' }}
         run: |

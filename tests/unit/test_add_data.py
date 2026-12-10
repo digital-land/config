@@ -106,6 +106,58 @@ def test_append_endpoint_writes_new_row(tmp_path, monkeypatch):
     ]
 
 
+def test_append_endpoint_writes_blank_environment_when_file_has_the_column(
+    tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    endpoint_file = tmp_path / "collection/test-collection/endpoint.csv"
+    _write_csv(
+        endpoint_file,
+        [
+            "endpoint",
+            "endpoint-url",
+            "parameters",
+            "plugin",
+            "entry-date",
+            "start-date",
+            "end-date",
+            "environment",
+        ],
+    )
+
+    response = {
+        "response": {
+            "data": {
+                "endpoint-summary": {
+                    "endpoint_url_in_endpoint_csv": False,
+                    "new_endpoint_entry": {
+                        "endpoint": "endpoint-1",
+                        "endpoint-url": "https://example.test/data.csv",
+                        "plugin": "",
+                        "entry-date": "2026-01-01",
+                        "start-date": "",
+                        "end-date": "",
+                    },
+                }
+            }
+        }
+    }
+
+    add_data.append_endpoint(response, "test-collection")
+
+    rows = list(csv.reader(endpoint_file.read_text(encoding="utf-8").splitlines()))
+    assert rows[1] == [
+        "endpoint-1",
+        "https://example.test/data.csv",
+        "",
+        "",
+        "2026-01-01",
+        "",
+        "",
+        "",
+    ]
+
+
 @pytest.mark.parametrize("entry_key", ["new_endpoint_entry", "existing_endpoint_entry"])
 def test_append_column_scopes_mapping_to_endpoint(tmp_path, monkeypatch, entry_key):
     monkeypatch.chdir(tmp_path)
