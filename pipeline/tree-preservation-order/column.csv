@@ -602,3 +602,8 @@ tree-preservation-zone,,eb5dbbbc4aed2ec190375d15f06b772559d336b94ba776aa3ddd3c04
 tree-preservation-zone,,eb5dbbbc4aed2ec190375d15f06b772559d336b94ba776aa3ddd3c042efa34f8,tpo,tree-preservation-order,,,
 tree-preservation-zone,,,wkt,geometry,,,
 tree-preservation-zone,,,organisation,IGNORE,,,
+tree-preservation-zone,fae3c08064967ab54892f484274706bc2e31a6e1dbadbf96b1e0d3adbd5aca06,,KEYVAL,reference,,,
+tree-preservation-zone,fae3c08064967ab54892f484274706bc2e31a6e1dbadbf96b1e0d3adbd5aca06,,REFVAL,tree-preservation-order,,,
+tree-preservation-zone,fae3c08064967ab54892f484274706bc2e31a6e1dbadbf96b1e0d3adbd5aca06,,DESCRIPT,name,,,
+tree-preservation-zone,fae3c08064967ab54892f484274706bc2e31a6e1dbadbf96b1e0d3adbd5aca06,,ADDRESS,address-text,,,
+tree-preservation-zone,fae3c08064967ab54892f484274706bc2e31a6e1dbadbf96b1e0d3adbd5aca06,,Category,tree-preservation-zone-type,,,
