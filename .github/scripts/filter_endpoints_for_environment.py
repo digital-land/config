@@ -41,6 +41,33 @@ def excluded_endpoints(collection_dir, environment):
         }
 
 
+def orphaned_endpoints(collection_dir, environment, resource_rows, now):
+    """Endpoints the environment has collected that would have no source row there.
+
+    Mirrors digital-land-python's Collection.dataset_resource_map(), which raises
+    KeyError for such an endpoint: resources and sources with an end-date after `now`
+    are ignored, retired (old-resource) resources are not.
+    """
+    collected = set()
+    for row in resource_rows:
+        if row.get("end-date") and row["end-date"] > now:
+            continue
+        collected.update(e for e in (row.get("endpoints") or "").split(";") if e)
+
+    source_path = Path(collection_dir) / "source.csv"
+    if not source_path.exists():
+        return collected
+    excluded = excluded_endpoints(collection_dir, environment)
+    with open(source_path, encoding="utf-8", newline="") as f:
+        with_source = {
+            row["endpoint"]
+            for row in csv.DictReader(f)
+            if row["endpoint"] not in excluded
+            and not (row.get("end-date") and row["end-date"] > now)
+        }
+    return collected - with_source
+
+
 def remove_endpoint_rows(path, endpoints):
     with open(path, encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
