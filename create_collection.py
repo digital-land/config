@@ -4,7 +4,7 @@ import sys
 # Define column mappings (and their ordering) for collection and pipeline CSVs
 COLUMN_MAPPINGS = {
     "collection": {
-        "endpoint.csv": "endpoint,endpoint-url,parameters,plugin,entry-date,start-date,end-date",
+        "endpoint.csv": "endpoint,endpoint-url,parameters,plugin,entry-date,start-date,end-date,environment",
         "source.csv": "source,attribution,collection,documentation-url,endpoint,licence,organisation,pipelines,entry-date,start-date,end-date",
         "old-resource.csv": "old-resource,status,resource,notes"
     },
