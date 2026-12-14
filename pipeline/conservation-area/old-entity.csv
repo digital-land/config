@@ -4813,3 +4813,6 @@ old-entity,status,entity,notes,end-date,entry-date,start-date
 44001100,301,44017774,"local-authority:BRA geometry single_match, name similarity 100%",,2026-12-14,
 44001101,301,44017768,"local-authority:BRA geometry single_match, name similarity 100%",,2026-12-14,
 44001103,301,44017775,"local-authority:BRA geometry single_match, name similarity 100%",,2026-12-14,
+44001267,301,44015513,Redirect old entity complete match to LPA entity: local-authority:ERY,,2026-12-14,
+44004760,301,44015515,Redirect old entity complete match to LPA entity: local-authority:ERY,,2026-12-14,
+44001241,410,,Matches with multiple entities,,2026-12-14,
