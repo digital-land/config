@@ -189,3 +189,5 @@ locally-listed-building,,fd73848f969dd4793016fcc23215a9e88b7805dd5ef1306eed30bf1
 locally-listed-building,,fd73848f969dd4793016fcc23215a9e88b7805dd5ef1306eed30bf104534fdbf,Policy,notes,,,
 locally-listed-building,,fd73848f969dd4793016fcc23215a9e88b7805dd5ef1306eed30bf104534fdbf,GlobalID,reference,,,
 locally-listed-building,,,WKT,geometry,,,
+listed-building-outline,dfb92b59aa1c690bda4f7696551bb08a5f03347343c7bb8b8ea9e5b6433a67e1,,OBJECTID,reference,2026-12-14,,2026-12-14
+listed-building-outline,dfb92b59aa1c690bda4f7696551bb08a5f03347343c7bb8b8ea9e5b6433a67e1,,LB_REFERENCE,listed-building,2026-12-14,,2026-12-14
