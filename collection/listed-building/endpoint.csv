@@ -156,3 +156,4 @@ a73403f0b9fa8376cbdd4b254fcf39d9b970e5c34215f07b20c7aac38b7bd6a9,https://service
 f1b56431b74898ee907b298514c78566ce54d0c910737aa086c586d32852ecd9,https://services-eu1.arcgis.com/POJbzR621qo3Lw3P/arcgis/rest/services/Listed_Buildings_public/FeatureServer/0,,arcgis,2026-12-09,2026-12-09,
 f66fc632f0430b64c8b72267546e5bfae5f498a5275f914cf835bd842e29eb8e,https://gis.middlesbrough.gov.uk/server/rest/services/Listed_Buildings/FeatureServer/0,,arcgis,2026-12-09,2026-12-09,
 2a183ae5e74693f91ace5553d7fe3c9b008448375c026e79999f9e4bfa1bf75d,https://www.sunderland.gov.uk/media/50663/Listed-Buildings-Dataset/CSV/LB_Complete.csv?m=1796898060417,,,2026-12-11,2026-12-11,
+dfb92b59aa1c690bda4f7696551bb08a5f03347343c7bb8b8ea9e5b6433a67e1,https://maps.braintree.gov.uk/server/rest/services/DP_Listed_Buildings/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson,,,2026-12-14,2026-12-14,
