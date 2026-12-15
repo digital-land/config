@@ -77,6 +77,11 @@ article-4-direction-area,49cbcdf8780dc91403d01ad916b118d31da3d8996f3354f6ef4ea06
 article-4-direction-area,49cbcdf8780dc91403d01ad916b118d31da3d8996f3354f6ef4ea06994dbaa46,,SUMMARY,name,,,
 article-4-direction-area,49cbcdf8780dc91403d01ad916b118d31da3d8996f3354f6ef4ea06994dbaa46,,UKEYVAL,reference,,,
 article-4-direction-area,49cbcdf8780dc91403d01ad916b118d31da3d8996f3354f6ef4ea06994dbaa46,,FROM_,start-date,,,
+article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,NAME,article-4-direction,2026-12-15,,2026-12-15
+article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,CONNAME,name,2026-12-15,,2026-12-15
+article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,PDR_Remov,permitted-development-rights,2026-12-15,,2026-12-15
+article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,MI_PRINX,reference,2026-12-15,,2026-12-15
+article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,STARTD,start-date,2026-12-15,,2026-12-15
 article-4-direction-area,50001113b5b13d249302bf551ed4d01934e56fbb6aabbdb57622c5dd181a2fa6,,FULL_DESC,description,,,
 article-4-direction-area,50001113b5b13d249302bf551ed4d01934e56fbb6aabbdb57622c5dd181a2fa6,,DEV_TYPE,name,,,
 article-4-direction-area,50001113b5b13d249302bf551ed4d01934e56fbb6aabbdb57622c5dd181a2fa6,,COMMENTS,notes,,,
@@ -248,8 +253,3 @@ article-4-direction-area,,,Designatio,notes,,,
 article-4-direction-area,,,CODE,reference,,,
 article-4-direction-area,,,geography,reference,,,
 article-4-direction-area,,,START_DATE,start-date,,,
-article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,MI_PRINX,reference,2026-12-15,,2026-12-15
-article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,NAME,article-4-direction,2026-12-15,,2026-12-15
-article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,CONNAME,name,2026-12-15,,2026-12-15
-article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,PDR_Remov,permitted-development-rights,2026-12-15,,2026-12-15
-article-4-direction-area,4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,,STARTD,start-date,2026-12-15,,2026-12-15

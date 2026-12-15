@@ -29,6 +29,7 @@ tree,2afe0954c0a5a5babcfa9117b87bece02b552bf92ce1f98f6b0a1e5c2ba2f4b2,,TPO,tree-
 tree,2c1f0ec9482c9f30a508bddc1bb9f834d98e781ff86a8a16d8994eaee7b61bc9,,Address,address-text,2026-06-29,,2026-06-29
 tree,2c1f0ec9482c9f30a508bddc1bb9f834d98e781ff86a8a16d8994eaee7b61bc9,,na,IGNORE,2026-06-29,,2026-06-29
 tree,2c1f0ec9482c9f30a508bddc1bb9f834d98e781ff86a8a16d8994eaee7b61bc9,,TPO,tree-preservation-order,2026-06-29,,2026-06-29
+tree,2ca7fbd23708a1fc04b5f1fe6e0b85bd68604ff9ec4d00808196da42a029303c,,tpo,tree-preservation-order,2026-12-15,,2026-12-15
 tree,2d7d5718534bc61c46d5584de3e5c6ea1b9adc77c8abc808314b6c20b7ae1084,,na,IGNORE,2026-08-27,,2026-08-27
 tree,3237276c4ae0e3dae446205a7b917485ce23c196203d80bf30c8cb186e67c8f3,,WKT,geometry,,,
 tree,3237276c4ae0e3dae446205a7b917485ce23c196203d80bf30c8cb186e67c8f3,,COMMENTS,notes,,,
@@ -46,6 +47,9 @@ tree,4b706934371b6ee6704689ac1e1d0e5e6f24336d17c4c683efafbb81c0e52baf,,na,IGNORE
 tree,4b706934371b6ee6704689ac1e1d0e5e6f24336d17c4c683efafbb81c0e52baf,,id,reference,2026-07-29,,2026-07-29
 tree,4b706934371b6ee6704689ac1e1d0e5e6f24336d17c4c683efafbb81c0e52baf,,TNUM,tree-preservation-order,2026-07-29,,2026-07-29
 tree,4b706934371b6ee6704689ac1e1d0e5e6f24336d17c4c683efafbb81c0e52baf,,TREE_TYPE,tree-species,2026-07-29,,2026-07-29
+tree,54b02e4f962d5ac7e5eda560f715ead37a4c8e89fe58ed1a7ff14c822a95d5d2,,ADDRESS,address-text,2026-12-15,,2026-12-15
+tree,54b02e4f962d5ac7e5eda560f715ead37a4c8e89fe58ed1a7ff14c822a95d5d2,,MI_PRINX,reference,2026-12-15,,2026-12-15
+tree,54b02e4f962d5ac7e5eda560f715ead37a4c8e89fe58ed1a7ff14c822a95d5d2,,TPO_REF,tree-preservation-order,2026-12-15,,2026-12-15
 tree,5956d6d451cf16a2cc1acb8a5b3d384a33970f307fad48cde6b02a1e4088c859,,na,IGNORE,2026-09-03,,2026-09-03
 tree,5956d6d451cf16a2cc1acb8a5b3d384a33970f307fad48cde6b02a1e4088c859,,URL,tree-preservation-order,2026-09-03,,2026-09-03
 tree,599237e24ea953f431090df305657e05d78d64e6e33adc00d907706676c46f4d,,descript,name,,,
@@ -512,6 +516,8 @@ tree-preservation-zone,d551675f1579af9e69e105e9fe8f33fc4160dd8004fd6975863480e0d
 tree-preservation-zone,d551675f1579af9e69e105e9fe8f33fc4160dd8004fd6975863480e0d16b6337,,tporef,tree-preservation-order,,,
 tree-preservation-zone,d551675f1579af9e69e105e9fe8f33fc4160dd8004fd6975863480e0d16b6337,,tpo_type,tree-preservation-zone-type,,,
 tree-preservation-zone,d551675f1579af9e69e105e9fe8f33fc4160dd8004fd6975863480e0d16b6337,,species,tree-species-list,,,
+tree-preservation-zone,d8e6815b4bb9c9480509fca9c1ad4323472621d969154c5f214a2dfea93db4ce,,tpo,tree-preservation-order,2026-12-15,,2026-12-15
+tree-preservation-zone,d8e6815b4bb9c9480509fca9c1ad4323472621d969154c5f214a2dfea93db4ce,,tpo_zone_t,tree-preservation-zone-type,2026-12-15,,2026-12-15
 tree-preservation-zone,de1eb90a8b037292ef8ae14bfabd1184847ef99b7c6296bb6e75379e6c1f9572,,ADDRESS,address-text,,,
 tree-preservation-zone,de1eb90a8b037292ef8ae14bfabd1184847ef99b7c6296bb6e75379e6c1f9572,,DESCRIPT,name,,,
 tree-preservation-zone,de1eb90a8b037292ef8ae14bfabd1184847ef99b7c6296bb6e75379e6c1f9572,,Comment,notes,,,
@@ -609,9 +615,3 @@ tree-preservation-zone,,eb5dbbbc4aed2ec190375d15f06b772559d336b94ba776aa3ddd3c04
 tree-preservation-zone,,eb5dbbbc4aed2ec190375d15f06b772559d336b94ba776aa3ddd3c042efa34f8,tpo,tree-preservation-order,,,
 tree-preservation-zone,,,wkt,geometry,,,
 tree-preservation-zone,,,organisation,IGNORE,,,
-tree-preservation-zone,d8e6815b4bb9c9480509fca9c1ad4323472621d969154c5f214a2dfea93db4ce,,tpo,tree-preservation-order,2026-12-15,,2026-12-15
-tree-preservation-zone,d8e6815b4bb9c9480509fca9c1ad4323472621d969154c5f214a2dfea93db4ce,,tpo_zone_t,tree-preservation-zone-type,2026-12-15,,2026-12-15
-tree,2ca7fbd23708a1fc04b5f1fe6e0b85bd68604ff9ec4d00808196da42a029303c,,tpo,tree-preservation-order,2026-12-15,,2026-12-15
-tree,54b02e4f962d5ac7e5eda560f715ead37a4c8e89fe58ed1a7ff14c822a95d5d2,,ADDRESS,address-text,2026-12-15,,2026-12-15
-tree,54b02e4f962d5ac7e5eda560f715ead37a4c8e89fe58ed1a7ff14c822a95d5d2,,TPO_REF,tree-preservation-order,2026-12-15,,2026-12-15
-tree,54b02e4f962d5ac7e5eda560f715ead37a4c8e89fe58ed1a7ff14c822a95d5d2,,MI_PRINX,reference,2026-12-15,,2026-12-15

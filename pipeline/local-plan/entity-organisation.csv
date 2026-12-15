@@ -2668,6 +2668,7 @@ plan-timetable,5102602,5102624,local-authority:WOK
 plan-timetable,5110746,5110759,local-authority:WOK
 plan-timetable,5102989,5102994,local-authority:WOR
 plan-timetable,5103323,5103326,local-authority:WOR
+plan-timetable,5111849,5111873,local-authority:WOR
 plan-timetable,5101680,5101684,local-authority:WOT
 plan-timetable,5109595,5109617,local-authority:WOT
 plan-timetable,5101642,5101645,local-authority:WOX
@@ -2839,6 +2840,7 @@ waste-plan,540064,540064,local-authority:WBK
 waste-plan,540068,540068,local-authority:WKF
 waste-plan,540081,540081,local-authority:WLV
 waste-plan,540069,540069,local-authority:WOR
+waste-plan,540106,540106,local-authority:WOR
 waste-plan,540000,540000,local-planning-group:BAS-BST-NSM-SGC
 waste-plan,540024,540024,local-planning-group:BCP-DOR
 waste-plan,540001,540001,local-planning-group:BDF-CBF-LUT
@@ -2864,5 +2866,3 @@ waste-plan,540062,540062,local-planning-group:STE-STS
 waste-plan,540065,540067,local-planning-group:SWD-WIL
 waste-plan,540083,540085,national-park-authority:Q72617988
 waste-plan-boundary,580000,580047,government-organisation:D1342
-waste-plan,540106,540106,local-authority:WOR
-plan-timetable,5111849,5111873,local-authority:WOR
