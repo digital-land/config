@@ -609,3 +609,5 @@ tree-preservation-zone,,eb5dbbbc4aed2ec190375d15f06b772559d336b94ba776aa3ddd3c04
 tree-preservation-zone,,eb5dbbbc4aed2ec190375d15f06b772559d336b94ba776aa3ddd3c042efa34f8,tpo,tree-preservation-order,,,
 tree-preservation-zone,,,wkt,geometry,,,
 tree-preservation-zone,,,organisation,IGNORE,,,
+tree-preservation-zone,d8e6815b4bb9c9480509fca9c1ad4323472621d969154c5f214a2dfea93db4ce,,tpo,tree-preservation-order,2026-12-15,,2026-12-15
+tree-preservation-zone,d8e6815b4bb9c9480509fca9c1ad4323472621d969154c5f214a2dfea93db4ce,,tpo_zone_t,tree-preservation-zone-type,2026-12-15,,2026-12-15
