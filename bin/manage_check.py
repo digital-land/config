@@ -31,6 +31,7 @@ from digital_land.collect import Collector, FetchStatus
 
 from application.configurations.config import CONFIG_URL, Directories
 from application.core import workflow
+from application.core.utils import load_specification
 
 import add_data
 
@@ -60,6 +61,38 @@ def check_organisation(organisation, dataset, organisation_csv):
             f"{organisation} is not a provider of {dataset} in "
             "specification/provision.csv, so Manage would not accept it."
         )
+
+
+def parse_column_mapping(value, dataset, directories):
+    """The publisher's column -> specification field, as Check and provide sends it.
+    async skips fields the dataset doesn't have, but bin/add_data.py would still write
+    them to column.csv, so they are refused here."""
+    if not value:
+        return None
+    try:
+        mapping = json.loads(value)
+    except json.JSONDecodeError as error:
+        raise click.BadParameter(
+            f"not valid JSON: {error}", param_hint="--column-mapping"
+        )
+    if not isinstance(mapping, dict) or not all(
+        isinstance(column, str) and isinstance(field, str)
+        for column, field in mapping.items()
+    ):
+        raise click.BadParameter(
+            'must be a JSON object of column names to fields, e.g. {"Ref_No": "reference"}',
+            param_hint="--column-mapping",
+        )
+    fields = load_specification(directories).dataset_field.get(dataset, [])
+    unknown = sorted(
+        field for field in mapping.values() if field != "IGNORE" and field not in fields
+    )
+    if unknown:
+        raise click.BadParameter(
+            f"not fields of {dataset}: {', '.join(unknown)}",
+            param_hint="--column-mapping",
+        )
+    return mapping
 
 
 def git(*args):
@@ -165,6 +198,17 @@ def fetch(url, run_dir):
     raise click.ClickException(
         f"Could not fetch {url}: {log.get('exception') or log.get('status')}"
     )
+
+
+def use_downloaded_file(path, run_dir):
+    """Use a file saved by hand, for example from a browser when the site blocks this
+    machine. Named by its sha256, as the collector names a fetched resource."""
+    content = Path(path).read_bytes()
+    resource_dir = run_dir / "fetch"
+    resource_dir.mkdir(parents=True, exist_ok=True)
+    resource_path = resource_dir / hashlib.sha256(content).hexdigest()
+    resource_path.write_bytes(content)
+    return resource_path
 
 
 def stage_resource(resource_path, directories, request_id):
@@ -421,7 +465,9 @@ def ask_if_authoritative(response, organisation):
     )
 
 
-def write_rows(response, collection, dataset, organisation, retire, authoritative):
+def write_rows(
+    response, collection, dataset, organisation, retire, authoritative, column_mapping
+):
     """Write rows in the same order as bin/add_data.py run_add_data_async."""
     result = {
         "params": {
@@ -429,6 +475,7 @@ def write_rows(response, collection, dataset, organisation, retire, authoritativ
             "dataset": dataset,
             "organisation": organisation,
             "authoritative": authoritative,
+            "column_mapping": column_mapping,
         },
         "response": {"data": response},
     }
@@ -451,6 +498,17 @@ def write_rows(response, collection, dataset, organisation, retire, authoritativ
 @click.option(
     "--start-date", default=None, help="YYYY-MM-DD; defaults to today, as in Manage"
 )
+@click.option(
+    "--column-mapping",
+    default=None,
+    help='JSON of column to field, as in Check and provide, e.g. \'{"Ref_No": "reference"}\'. IGNORE drops a column.',
+)
+@click.option(
+    "--resource-file",
+    default=None,
+    type=click.Path(exists=True, dir_okay=False),
+    help="Use this downloaded file instead of fetching the endpoint URL (plain downloads only, not ArcGIS or WFS).",
+)
 @click.option("--organisation-csv", required=True, type=click.Path(exists=True))
 def main(
     collection,
@@ -460,6 +518,8 @@ def main(
     documentation_url,
     licence,
     start_date,
+    column_mapping,
+    resource_file,
     organisation_csv,
 ):
     check_organisation(organisation, dataset, organisation_csv)
@@ -468,14 +528,21 @@ def main(
     run_dir = RUNS_DIR / f"{stamp}-{organisation.replace(':', '-')}-{dataset}"
     run_dir.mkdir(parents=True)
     directories = directories_for(run_dir, organisation_csv)
+    column_mapping = parse_column_mapping(column_mapping, dataset, directories)
     read_config_from_checkout()
 
     click.secho("1. Fetch", bold=True)
-    resource_path, plugin = fetch(endpoint_url, run_dir)
-    click.echo(
-        f"Fetched resource {resource_path.name}"
-        + (f" with plugin {plugin}" if plugin else "")
-    )
+    if resource_file:
+        resource_path, plugin = use_downloaded_file(resource_file, run_dir), None
+        click.echo(
+            f"Using downloaded file {resource_file} as resource {resource_path.name}"
+        )
+    else:
+        resource_path, plugin = fetch(endpoint_url, run_dir)
+        click.echo(
+            f"Fetched resource {resource_path.name}"
+            + (f" with plugin {plugin}" if plugin else "")
+        )
 
     click.secho("\n2. Check", bold=True)
     click.echo(
@@ -489,7 +556,7 @@ def main(
         dataset,
         organisation,
         None,
-        None,
+        column_mapping,
         directories,
     )
     save(run_dir, "check-response.json", check)
@@ -523,6 +590,7 @@ def main(
         licence,
         start_date,
         plugin,
+        column_mapping=column_mapping,
     )
     save(run_dir, "add-response.json", added)
     if "pipeline-summary" not in added:
@@ -541,7 +609,9 @@ def main(
         click.echo(f"Nothing written. Responses saved in {run_dir}")
         return
     check_nobody_pushed(started_from)
-    write_rows(added, collection, dataset, organisation, retire, authoritative)
+    write_rows(
+        added, collection, dataset, organisation, retire, authoritative, column_mapping
+    )
     click.echo(
         f"\nDone. Check with `git diff`, then commit. Responses saved in {run_dir}"
     )
