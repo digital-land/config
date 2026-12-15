@@ -72,7 +72,7 @@ make init COLLECTION=<collection>
 
 This downloads the specification, the organisation list and the collection's logs. Run it again whenever you switch to a different collection.
 
-If the data needs extra column mappings, add them to `pipeline/<collection>/column.csv` now. The tool reads config from your checkout, so it uses them.
+If the data needs column mappings (for example, the mapping the publisher chose in Check and provide), pass them as JSON with `COLUMN_MAPPING`, mapping each column in the file to a field in the dataset, or to `IGNORE` to drop it. Don't add them to `column.csv` by hand: the Check stage only sees mappings passed this way, and the tool writes the `column.csv` rows for you.
 
 ### 3. Run the check
 
@@ -86,7 +86,15 @@ For example:
 make manage-check COLLECTION=local-plan DATASET=plan-timetable ORGANISATION=local-authority:WRL ENDPOINT_URL='https://www.wirral.gov.uk/files/wbc-plan-timetable-october2026-v2.csv/download?inline' DOCUMENTATION_URL='https://www.wirral.gov.uk/planning-and-building/local-plans-and-planning-policy/wirrals-development-plan/local-plan-timetable'
 ```
 
-Keep the single quotes around the URLs. The licence defaults to `ogl3` and the start date to today; to change them, add `MANAGE_CHECK_FLAGS='--licence <licence> --start-date YYYY-MM-DD'`.
+With column mappings:
+
+```
+make manage-check COLLECTION=tree-preservation-order DATASET=tree ORGANISATION=<organisation> ENDPOINT_URL='<endpoint url>' DOCUMENTATION_URL='<documentation url>' COLUMN_MAPPING='{"TREE_ID": "reference", "TPO_REF": "tree-preservation-order"}'
+```
+
+If Fetch fails with a 403 because the site blocks your machine, download the file in your browser (save it as it is; don't open and re-save it in Excel) and add `RESOURCE_FILE=<full path to the file>`, for example `RESOURCE_FILE=$HOME/Downloads/data.csv` (`~` doesn't work here). This only works for plain file downloads, not ArcGIS or WFS endpoints.
+
+Keep the single quotes around the URLs and the mapping. The licence defaults to `ogl3` and the start date to today; to change them, add `MANAGE_CHECK_FLAGS='--licence <licence> --start-date YYYY-MM-DD'`.
 
 It works through four stages:
 
@@ -113,7 +121,7 @@ git diff --stat
 git diff
 ```
 
-You should only see appended rows in `endpoint.csv`, `source.csv` and, if there were new entities, `lookup.csv` and `entity-organisation.csv`, plus `end-date` set on any endpoint and source you retired.
+You should only see appended rows in `endpoint.csv`, `source.csv`, `column.csv` if you passed a mapping, and, if there were new entities, `lookup.csv` and `entity-organisation.csv`, plus `end-date` set on any endpoint and source you retired.
 
 ### 6. Commit and push straight away
 
@@ -139,7 +147,7 @@ Manage can do these; the tool can't:
 - Name a different organisation as the authoritative source. Add the row to `pipeline/<collection>/entity-organisation.csv` by hand.
 - Unretire an endpoint. Clear its `end-date` in both `collection/<collection>/endpoint.csv` and `source.csv` by hand.
 - Choose which possible duplicates to redirect, or leave out some new entities. The tool lists possible duplicates but only writes the redirects async creates automatically; add any others to `pipeline/<collection>/old-entity.csv`.
-- The column mapping screen and the geometry type option. Edit `column.csv` before running instead.
+- The geometry type option. Map the geometry column with `COLUMN_MAPPING` instead.
 - Page size settings for ArcGIS endpoints, comparing each entity's fields with the platform, the map preview, and re-adding a flagged resource.
 - An admin override for anything that must be fixed.
 
