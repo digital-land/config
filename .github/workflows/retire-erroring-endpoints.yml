@@ -1,0 +1,144 @@
+name: Retire Erroring Endpoints
+
+# #2994: end-dates brownfield-land, developer-contributions and infrastructure-funding-statement
+# endpoints (and their sources) that have had no 200 for over 30 days, keeping each organisation's newest
+# endpoint for every dataset so the LPA dashboard still flags it. 403s are skipped (blocked, not broken),
+# ODP is out of scope and resources are left alone. The query is in .github/scripts/retire_erroring_endpoints.py.
+#
+# Airflow starts it monthly through workflow_dispatch; it has no schedule of its own. It can also be
+# started by hand from the Actions tab - set commit to false for a dry run.
+#
+# The query runs on the collections' log.csv from the files CDN, not on Datasette.
+#
+# Commits go to config-manager-update, like batch assign, and the evening pipeline merges them into
+# main. The script fails the run rather than commit if a collection's log is stale or can't be
+# downloaded, the list is longer than max_endpoints, a row doesn't match config, or the retire command
+# changes anything other than the expected end-dates.
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to commit to. Created from main, with a PR into main, if it doesn't exist"
+        required: false
+        type: string
+        default: "config-manager-update"
+      commit:
+        description: "Whether to commit results (set to false for a dry run)"
+        required: false
+        type: boolean
+        default: true
+      max_endpoints:
+        description: "Fail without retiring anything if the query returns more endpoints than this"
+        required: false
+        type: number
+        default: 100
+
+concurrency:
+  # The evening pipeline's group, as batch assign uses: its merge stage squashes and deletes
+  # config-manager-update, so this must not be pushing to that branch while the merge runs.
+  # GitHub keeps only one pending run per group, and a newer one cancels it, so don't start this
+  # close to 23:00 UTC.
+  group: config-evening-pipeline
+  cancel-in-progress: false
+
+jobs:
+  retire:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          ref: main
+          # full history, so the script's pull --rebase can always find a merge base
+          fetch-depth: 0
+
+      # Retire against the branch Manage writes to, so the checks see anything already committed
+      # there today. If it doesn't exist (the evening merge deletes it), start from main - the script
+      # creates the branch and its PR when it commits.
+      - name: Check out target branch
+        env:
+          BRANCH: ${{ inputs.branch || 'config-manager-update' }}
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+          else
+            echo "$BRANCH does not exist yet - starting from main"
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # rapidfuzz and tqdm: the script reuses batch_assign_entities.py's git/PR helpers, which imports them
+          pip install click requests rapidfuzz tqdm
+          pip install -e "git+https://github.com/digital-land/digital-land-python.git@main#egg=digital-land"
+
+      - name: Retire erroring endpoints
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: ${{ inputs.branch || 'config-manager-update' }}
+          COMMIT: ${{ inputs.commit }}
+          MAX_ENDPOINTS: ${{ inputs.max_endpoints || 100 }}
+        run: |
+          ARGS=(--branch "$BRANCH" --max-endpoints "$MAX_ENDPOINTS")
+          if [[ "$COMMIT" == "false" ]]; then
+            ARGS+=(--no-commit)
+          fi
+          python3 .github/scripts/retire_erroring_endpoints.py "${ARGS[@]}"
+
+      - name: Upload list of retired endpoints
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: retire-erroring-endpoints
+          retention-days: 30
+          path: retire-erroring-endpoints.csv
+          if-no-files-found: ignore
+
+  notify:
+    runs-on: ubuntu-latest
+    needs: [retire]
+    if: ${{ !cancelled() && needs.retire.result == 'failure' }}
+    steps:
+      - name: Notify Slack of failure
+        uses: slackapi/slack-github-action@v1
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        with:
+          channel-id: planning-data-alerts
+          payload: |
+            {
+              "text": ":x: Retire Erroring Endpoints failed",
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": { "type": "plain_text", "text": ":x: Retire Erroring Endpoints failed" }
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Branch:* `${{ inputs.branch || 'config-manager-update' }}`\n*Result:* `${{ needs.retire.result }}`"
+                  }
+                },
+                {
+                  "type": "section",
+                  "text": { "type": "mrkdwn", "text": "<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View workflow run>" }
+                }
+              ]
+            }
