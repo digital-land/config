@@ -8,9 +8,11 @@ name: Retire Erroring Endpoints
 # Airflow starts it monthly through workflow_dispatch; it has no schedule of its own. It can also be
 # started by hand from the Actions tab - set commit to false for a dry run.
 #
+# The query runs on the collections' log.csv from the files CDN, not on Datasette.
+#
 # Commits go to config-manager-update, like batch assign, and the evening pipeline merges them into
-# main. The script fails the run rather than commit if the endpoint logs are stale, Datasette truncates
-# the result, the list is longer than max_endpoints, a row doesn't match config, or the retire command
+# main. The script fails the run rather than commit if a collection's log is stale or can't be
+# downloaded, the list is longer than max_endpoints, a row doesn't match config, or the retire command
 # changes anything other than the expected end-dates.
 
 on:

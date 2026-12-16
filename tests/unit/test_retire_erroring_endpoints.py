@@ -2,8 +2,9 @@
 
 import csv
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 import yaml
@@ -11,12 +12,20 @@ import yaml
 ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(ROOT / ".github/scripts"))
 
+import retire_erroring_endpoints  # noqa: E402
 from retire_erroring_endpoints import (  # noqa: E402
+    ALLOWED_COLLECTIONS,
+    FILES_URL,
+    QUERY,
     RetireError,
     check_data_freshness,
     check_retired,
     check_rows,
     commit_label_for,
+    files_url,
+    latest_log_entry_by_collection,
+    load_endpoint_history,
+    normalise_date,
     restore_crlf,
     snapshot,
 )
@@ -75,6 +84,107 @@ class TestCheckDataFreshness:
     def test_no_logs_fail(self):
         with pytest.raises(RetireError, match="no log entries"):
             check_data_freshness(None, 48, now=self.NOW)
+
+    def test_log_timestamp_without_offset_is_utc(self):
+        check_data_freshness("2026-12-16T00:35:01", 48, now=self.NOW)
+        with pytest.raises(RetireError, match="brownfield-land log entry"):
+            check_data_freshness("2026-12-13T00:35:01", 48, now=self.NOW, collection="brownfield-land")
+
+
+def test_files_url_dodges_the_cdn_cache():
+    url = files_url("brownfield-land-collection/collection/log.csv")
+    assert url.startswith(f"{FILES_URL}/brownfield-land-collection/collection/")
+    assert url.count("%") == 2
+    assert unquote(url) == f"{FILES_URL}/brownfield-land-collection/collection/log.csv"
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("", ""),
+        ("2024-12-02", "2024-12-02T00:00:00"),
+        ("2026-09-30T00:15:20.148456", "2026-09-30T00:15:20"),
+        ("2022-04-05T10:10:03.540Z", "2022-04-05T10:10:03"),
+        ("2026-12-16T00:00:00Z", "2026-12-16T00:00:00"),
+    ],
+)
+def test_normalise_date(value, expected):
+    assert normalise_date(value) == expected
+
+
+class TestQuery:
+    """QUERY on tables built by load_endpoint_history from small logs, with the download stubbed."""
+
+    LOG_FIELDS = ["bytes", "content-type", "elapsed", "endpoint", "resource", "status", "entry-date", "start-date", "end-date", "exception"]
+
+    @staticmethod
+    def days_ago(days):
+        return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S.%f")
+
+    @pytest.fixture
+    def history(self, tmp_path, monkeypatch):
+        # One council (AAA) with five active brownfield-land endpoints
+        collection_dir = tmp_path / "collection"
+        endpoints = {
+            "old-404": "2020-01-01",  # no 200 for 60 days: retire
+            "old-403": "2020-01-02",  # blocked, not broken: keep
+            "recent-200": "2020-01-03",  # 200 ten days ago: keep
+            "never-200": "2020-01-04",  # never a 200, added years ago: retire
+            "newest": "2024-01-01",  # the council's newest endpoint, even though it fails: keep
+        }
+        write_csv(
+            collection_dir / "brownfield-land" / "endpoint.csv",
+            ENDPOINT_FIELDS,
+            [{"endpoint": e, "endpoint-url": f"https://a.example/{e}.csv", "entry-date": d} for e, d in endpoints.items()],
+        )
+        write_csv(
+            collection_dir / "brownfield-land" / "source.csv",
+            SOURCE_FIELDS,
+            [
+                {"source": f"s-{e}", "collection": "brownfield-land", "endpoint": e, "organisation": "local-authority:AAA", "pipelines": "brownfield-land"}
+                for e in endpoints
+            ],
+        )
+        for collection in ALLOWED_COLLECTIONS - {"brownfield-land"}:
+            write_csv(collection_dir / collection / "endpoint.csv", ENDPOINT_FIELDS, [])
+            write_csv(collection_dir / collection / "source.csv", SOURCE_FIELDS, [])
+
+        log = [
+            ("old-404", "200", 60),
+            ("old-404", "404", 1),
+            ("old-403", "200", 60),
+            ("old-403", "403", 1),
+            ("recent-200", "200", 10),
+            ("recent-200", "404", 1),
+            ("never-200", "404", 1),
+            ("newest", "404", 1),
+        ]
+        files = {
+            "brownfield-land-collection/collection/log.csv": [
+                {"endpoint": e, "status": status, "entry-date": self.days_ago(days)} for e, status, days in log
+            ],
+            "organisation-collection/dataset/organisation.csv": [
+                {"organisation": "local-authority:AAA", "name": "Council A", "dataset": "local-authority"}
+            ],
+        }
+
+        def fake_download(path, destination):
+            if path.endswith("organisation.csv"):
+                write_csv(Path(destination), ["organisation", "name", "dataset"], files[path])
+            else:
+                write_csv(Path(destination), self.LOG_FIELDS, files.get(path, []))
+
+        monkeypatch.setattr(retire_erroring_endpoints, "download", fake_download)
+        return load_endpoint_history(collection_dir, tmp_path)
+
+    def test_only_old_erroring_endpoints_are_returned(self, history):
+        rows = [dict(r) for r in history.execute(QUERY)]
+        assert [(r["endpoint"], r["source"]) for r in rows] == [("never-200", "s-never-200"), ("old-404", "s-old-404")]
+
+    def test_latest_log_entry_by_collection(self, history):
+        latest = latest_log_entry_by_collection(history)
+        assert list(latest) == ["brownfield-land"]
+        assert normalise_date(self.days_ago(2)) < latest["brownfield-land"] <= normalise_date(self.days_ago(0))
 
 
 class TestCheckRows:

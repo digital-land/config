@@ -1,9 +1,13 @@
 """Retire erroring endpoints (#2994).
 
-Runs QUERY against Datasette to find brownfield-land, developer-contributions
-and infrastructure-funding-statement endpoints that have had no 200 for over 30 days and are not their
-organisation's newest endpoint for any dataset, end-dates them and their sources with digital-land's
-retire command, and commits the result to a branch with a PR into main.
+Runs QUERY to find brownfield-land, developer-contributions and infrastructure-funding-statement
+endpoints that have had no 200 for over 30 days and are not their organisation's newest endpoint for
+any dataset, end-dates them and their sources with digital-land's retire command, and commits the
+result to a branch with a PR into main.
+
+QUERY runs on a local copy of digital-land's reporting_historic_endpoints table, built from each
+collection's log.csv on the files CDN and the endpoint.csv and source.csv in this checkout, rather
+than on Datasette.
 
 digital-land's retire command prints its errors and carries on, and skips a whole collection if any
 endpoint or source in it is missing. So this script checks every row against config before it runs,
@@ -14,7 +18,11 @@ Started by Airflow through workflow_dispatch (.github/workflows/retire-erroring-
 """
 
 import csv
+import random
+import sqlite3
 import sys
+import tempfile
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -26,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from batch_assign_entities import ensure_pull_request, remote_branch_exists, run_command  # noqa: E402
 from digital_land.commands import collection_retire_endpoints_and_sources  # noqa: E402
 
-DATASETTE_URL = "https://datasette.planning.data.gov.uk/digital-land.json"
+FILES_URL = "https://files.planning.data.gov.uk"
 ALLOWED_COLLECTIONS = {
     "brownfield-land",
     "developer-contributions",
@@ -91,6 +99,32 @@ WHERE es.status_no = 1
   )
 ORDER BY es.collection, es.name, es.endpoint
 """
+
+# The tables QUERY reads, loaded by load_endpoint_history
+TABLES = """
+CREATE TABLE log (collection TEXT, endpoint TEXT, status TEXT, exception TEXT, resource TEXT, entry_date TEXT);
+CREATE TABLE source (source TEXT, collection TEXT, organisation TEXT, endpoint TEXT, licence TEXT, end_date TEXT);
+CREATE TABLE source_pipeline (source TEXT, pipeline TEXT);
+CREATE TABLE endpoint (endpoint TEXT, endpoint_url TEXT, entry_date TEXT, end_date TEXT);
+CREATE TABLE organisation (organisation TEXT, name TEXT, dataset TEXT);
+"""
+
+# reporting_historic_endpoints as digital-land-builder-task's src/load.py builds it for Datasette,
+# without the resource join, which QUERY doesn't use
+HISTORIC_ENDPOINTS = """
+CREATE TABLE reporting_historic_endpoints AS
+SELECT s.organisation, o.name, o.dataset, s.collection, sp.pipeline, l.endpoint, e.endpoint_url, s.licence,
+       l.status, l.exception, l.resource,
+       max(l.entry_date) AS latest_log_entry_date,
+       e.entry_date AS endpoint_entry_date,
+       e.end_date AS endpoint_end_date
+FROM log l
+JOIN source s ON l.endpoint = s.endpoint
+JOIN endpoint e ON l.endpoint = e.endpoint
+JOIN organisation o ON o.organisation = replace(s.organisation, '-eng', '')
+JOIN source_pipeline sp ON s.source = sp.source
+GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+"""
 REQUEST_TIMEOUT_SECONDS = 120
 
 
@@ -98,32 +132,123 @@ class RetireError(Exception):
     """A check failed, so nothing should be retired or committed."""
 
 
-def query_datasette(sql):
-    """Return the query's rows. Fails on a truncated result rather than act on part of the list."""
-    response = requests.get(
-        DATASETTE_URL,
-        params={"sql": sql, "_shape": "objects", "_size": "max"},
-        timeout=REQUEST_TIMEOUT_SECONDS,
+def files_url(path):
+    """The files CDN URL for path, under a key the CDN hasn't cached.
+
+    The CDN keeps files for 24 hours and ignores query strings, so two random letters of the file
+    name are percent-encoded, as tests/acceptance/test_collected_endpoints_keep_sources.py does.
+    """
+    directory, _, filename = path.rpartition("/")
+    stem, dot, extension = filename.partition(".")
+    encoded = random.sample(range(len(stem)), 2)
+    stem = "".join(f"%{ord(c):02X}" if i in encoded else c for i, c in enumerate(stem))
+    return f"{FILES_URL}/{directory}/{stem}{dot}{extension}"
+
+
+def download(path, destination, attempts=3):
+    """Save a file from the files CDN, retrying a couple of times before giving up."""
+    for attempt in range(1, attempts + 1):
+        try:
+            with requests.get(files_url(path), stream=True, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                response.raise_for_status()
+                with open(destination, "wb") as f:
+                    for chunk in response.iter_content(chunk_size=1 << 20):
+                        f.write(chunk)
+            return
+        except requests.RequestException as error:
+            if attempt == attempts:
+                raise RetireError(f"Couldn't download {path} from the files CDN: {error}") from error
+            time.sleep(10 * attempt)
+
+
+def normalise_date(value):
+    """YYYY-MM-DDTHH:MM:SS from the formats the CSVs mix (bare dates, microseconds, a trailing Z),
+    so dates sort and compare the same way whichever format they were written in."""
+    value = (value or "").strip()
+    if not value:
+        return ""
+    return value[:19] if len(value) > 10 else f"{value}T00:00:00"
+
+
+def load_endpoint_history(collection_dir, work_dir):
+    """An in-memory database with reporting_historic_endpoints for ALLOWED_COLLECTIONS.
+
+    Built from each collection's log.csv on the files CDN, the endpoint.csv and source.csv in this
+    checkout, and organisation.csv from the files CDN.
+    """
+    csv.field_size_limit(sys.maxsize)
+    work_dir = Path(work_dir)
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(TABLES)
+
+    organisation_csv = work_dir / "organisation.csv"
+    download("organisation-collection/dataset/organisation.csv", organisation_csv)
+    conn.executemany(
+        "INSERT INTO organisation VALUES (?, ?, ?)",
+        ((r["organisation"], r["name"], r["dataset"]) for r in read_csv(organisation_csv)),
     )
-    response.raise_for_status()
-    body = response.json()
-    if not body.get("ok", False) or body.get("error"):
-        raise RetireError(f"Datasette query failed: {body.get('error')}")
-    if body.get("truncated"):
-        raise RetireError("Datasette truncated the result, so the list of endpoints is incomplete")
-    return body["rows"]
+
+    for collection in sorted(ALLOWED_COLLECTIONS):
+        log_csv = work_dir / f"{collection}-log.csv"
+        download(f"{collection}-collection/collection/log.csv", log_csv)
+        with open(log_csv, newline="") as f:
+            conn.executemany(
+                "INSERT INTO log VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    (
+                        collection,
+                        r["endpoint"],
+                        r["status"],
+                        r["exception"],
+                        r["resource"],
+                        normalise_date(r["entry-date"]),
+                    )
+                    for r in csv.DictReader(f)
+                ),
+            )
+        for r in read_csv(Path(collection_dir) / collection / "source.csv"):
+            conn.execute(
+                "INSERT INTO source VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    r["source"],
+                    r["collection"],
+                    r["organisation"],
+                    r["endpoint"],
+                    r.get("licence", ""),
+                    normalise_date(r["end-date"]),
+                ),
+            )
+            for pipeline in filter(None, (r["pipelines"] or "").split(";")):
+                conn.execute("INSERT INTO source_pipeline VALUES (?, ?)", (r["source"], pipeline))
+        conn.executemany(
+            "INSERT INTO endpoint VALUES (?, ?, ?, ?)",
+            (
+                (r["endpoint"], r["endpoint-url"], normalise_date(r["entry-date"]), normalise_date(r["end-date"]))
+                for r in read_csv(Path(collection_dir) / collection / "endpoint.csv")
+            ),
+        )
+
+    conn.execute(HISTORIC_ENDPOINTS)
+    return conn
 
 
-def check_data_freshness(latest_log_entry_date, max_age_hours, now=None):
+def latest_log_entry_by_collection(conn):
+    return {r["collection"]: r["latest"] for r in conn.execute("SELECT collection, max(entry_date) AS latest FROM log GROUP BY collection")}
+
+
+def check_data_freshness(latest_log_entry_date, max_age_hours, now=None, collection="the endpoint logs"):
     """Fail if the endpoint logs are stale, so working endpoints can't drift past 30 days without a 200."""
     if not latest_log_entry_date:
-        raise RetireError("reporting_historic_endpoints has no log entries")
+        raise RetireError(f"{collection} has no log entries")
     now = now or datetime.now(timezone.utc)
     latest = datetime.fromisoformat(latest_log_entry_date.replace("Z", "+00:00"))
+    if latest.tzinfo is None:  # log.csv entry-dates are UTC without an offset
+        latest = latest.replace(tzinfo=timezone.utc)
     age_hours = (now - latest).total_seconds() / 3600
     if age_hours > max_age_hours:
         raise RetireError(
-            f"The newest endpoint log entry is from {latest_log_entry_date}, {age_hours:.0f} hours ago "
+            f"The newest {collection} log entry is from {latest_log_entry_date}, {age_hours:.0f} hours ago "
             f"(limit {max_age_hours}). Collection may not have run, so the data can't be trusted."
         )
 
@@ -278,10 +403,13 @@ def commit_label_for(by_collection):
 @click.option("--report", default="retire-erroring-endpoints.csv", show_default=True, help="CSV of every row retired.")
 def main(branch, commit, max_endpoints, max_data_age_hours, collection_dir, report):
     try:
-        freshness = query_datasette("SELECT max(latest_log_entry_date) AS latest FROM reporting_historic_endpoints")
-        check_data_freshness(freshness[0]["latest"], max_data_age_hours)
+        with tempfile.TemporaryDirectory() as work_dir:
+            conn = load_endpoint_history(collection_dir, work_dir)
+        latest = latest_log_entry_by_collection(conn)
+        for collection in sorted(ALLOWED_COLLECTIONS):
+            check_data_freshness(latest.get(collection), max_data_age_hours, collection=collection)
 
-        rows = query_datasette(QUERY)
+        rows = [dict(r) for r in conn.execute(QUERY)]
         write_report_csv(rows, report)
         print(f"The query returned {len(rows)} endpoint(s) to retire (full list in {report})")
         if not rows:
