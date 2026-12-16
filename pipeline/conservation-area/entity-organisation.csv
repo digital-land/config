@@ -1128,6 +1128,7 @@ conservation-area,44002235,44002235,local-authority:SLG
 conservation-area,44002247,44002247,local-authority:SLG
 conservation-area,44004349,44004349,local-authority:SLG
 conservation-area,44003600,44003613,local-authority:SND
+conservation-area,44017779,44017792,local-authority:SND
 conservation-area,44001106,44001107,local-authority:SNO
 conservation-area,44001680,44001680,local-authority:SNO
 conservation-area,44001683,44001683,local-authority:SNO
@@ -2005,6 +2006,7 @@ conservation-area-document,6315830,6315903,local-authority:SKP
 conservation-area-document,6314110,6314132,local-authority:SLF
 conservation-area-document,6305998,6306002,local-authority:SLG
 conservation-area-document,6306003,6306013,local-authority:SND
+conservation-area-document,6318175,6318188,local-authority:SND
 conservation-area-document,6313655,6313738,local-authority:SNO
 conservation-area-document,6302645,6302684,local-authority:SOL
 conservation-area-document,6311202,6311222,local-authority:SOS
@@ -2109,5 +2111,3 @@ conservation-area-document,6310267,6310283,national-park-authority:Q72617669
 conservation-area-document,6310487,6310520,national-park-authority:Q72617784
 conservation-area-document,6310521,6310738,national-park-authority:Q72617988
 conservation-area-document,6316552,6316661,national-park-authority:Q72617988
-conservation-area,44017779,44017792,local-authority:SND
-conservation-area-document,6318175,6318188,local-authority:SND

@@ -258,6 +258,10 @@ conservation-area,c8a5bd5df5a14bd9ffbb3667ced1a9e3c080422af1702bf4e5c93903c99625
 conservation-area,cb90912797888dad90fe9ed2d93cd22ad2c3cbf14bc2e263536bce20dabb3a21,,organisation,IGNORE,,,
 conservation-area,cbc9b157127a34e63f927d2c5dec4b25d58477ccde1ae8f836c4a5f9ba5e29e1,,organisation,IGNORE,,,
 conservation-area,cd323345c4757d2ac147443924ac2e8e7fd37afdbeaf05ee9c3f89409f68fed4,,organisation,IGNORE,,,
+conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,document,document-url,2026-12-16,,2026-12-16
+conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,page,documentation-url,2026-12-16,,2026-12-16
+conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,Site_Name,name,2026-12-16,,2026-12-16
+conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,MI_PRINX,reference,2026-12-16,,2026-12-16
 conservation-area,d027bc3baf8f1bdf299797a1c368c1144fd19cf431e30214baa5f92e1f6ab5c6,,x,GeoX,,,
 conservation-area,d027bc3baf8f1bdf299797a1c368c1144fd19cf431e30214baa5f92e1f6ab5c6,,y,GeoY,,,
 conservation-area,d027bc3baf8f1bdf299797a1c368c1144fd19cf431e30214baa5f92e1f6ab5c6,,UID,reference,,,
@@ -542,6 +546,12 @@ conservation-area-document,0dd0b0c2e675e18997039dd658f36027011e1b3d4ac264eaab1b3
 conservation-area-document,139c0225b2994ab3539426a3ec92e2093f0cb022a827f7b9fafaf84f449cfdf4,,organisation,IGNORE,,,
 conservation-area-document,1cefa3b0b68dafcae4ac097dc80f0b070570443f8b6616a0fbb220719e2331cb,,organisation,IGNORE,,,
 conservation-area-document,207ed5a8d6018330db5a7f96d454cd4c21b455adb75bcd1ebb4a59e138982013,,organisation,IGNORE,,,
+conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,MI_PRINX,conservation-area,2026-12-16,,2026-12-16
+conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,doc_type,document-type,2026-12-16,,2026-12-16
+conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,document,document-url,2026-12-16,,2026-12-16
+conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,page,documentation-url,2026-12-16,,2026-12-16
+conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,Site_Ref,name,2026-12-16,,2026-12-16
+conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,Site_Name,reference,2026-12-16,,2026-12-16
 conservation-area-document,22b84896f1d856de97fd25cad0a8ad272338b1ba7face2ab3a736c259c463bb0,,organisation,IGNORE,,,
 conservation-area-document,24c54fa7017c34d10af063dc6c1865c3ec0f30fd2d108d0470da3aa564872abf,,organisation,IGNORE,,,
 conservation-area-document,2825e23b591165b328198e3f2a0bf6b0a01f7c35b9a993ad6810570514a8a0eb,,organisation,IGNORE,,,
@@ -619,13 +629,3 @@ conservation-area-document,f83b9f067c28765c7d7576ac51cef6a74017dcbb406e017cc9e59
 conservation-area-document,fb2653ce8185a2888ac99ae7f6f193c138bddfb066d48072a51492270dddf04a,,organisation,IGNORE,,,
 conservation-area-document,,,organisation,IGNORE,,,
 conservation-area-document,,,entity,IGNORE,,,
-conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,MI_PRINX,reference,2026-12-16,,2026-12-16
-conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,Site_Name,name,2026-12-16,,2026-12-16
-conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,page,documentation-url,2026-12-16,,2026-12-16
-conservation-area,cf082f27e8b60f8d18505be8f2bb8f9c26c27c410fa392d92974cbb8249486bc,,document,document-url,2026-12-16,,2026-12-16
-conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,MI_PRINX,conservation-area,2026-12-16,,2026-12-16
-conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,Site_Name,reference,2026-12-16,,2026-12-16
-conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,Site_Ref,name,2026-12-16,,2026-12-16
-conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,page,documentation-url,2026-12-16,,2026-12-16
-conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,document,document-url,2026-12-16,,2026-12-16
-conservation-area-document,21295fb89694136f67a4dace314d98a4f7bb04f1053e94fd8f8f797a33444dc3,,doc_type,document-type,2026-12-16,,2026-12-16
