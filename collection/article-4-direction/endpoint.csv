@@ -312,3 +312,4 @@ a9af918ab3d5f7c2f4a7aadfeb806a1272e603f56feeeb5deaae192a05c30da0,https://raw.git
 2d1870aa09f62dd738665bfe9d4ee5f3206daea9d3980dfc79adbfa90b85553d,https://www.arcgis.com/sharing/rest/content/items/69db8b3953f343828b93b2f91630dee1/data,,,2026-12-14,2026-12-14,,
 7285a3ab80df0f275c7ef14770418cc2c9c32590d8bcdcaae733c2cdc3873090,https://maps.braintree.gov.uk/server/rest/services/DP_Article4_Directions/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson,,,2026-12-14,2026-12-14,,
 4c4c553f7a216554eb5c8f14337bb08a89ff36360f792c7363289d2568f81368,https://www.sunderland.gov.uk/media/50661/Article-4s-Dataset/CSV/Article4_Complete.csv?m=1796897995147,,,2026-12-15,2026-12-15,,
+fc506934d0ccc949f0f1ecd12ff8992587598e40950b067f2e1fc874b260a17a,https://raw.githubusercontent.com/digital-land/PublishExamples/refs/heads/main/Article4Direction/Files/Article4DirectionArea/articel4directionareas-(wrongColName-NewRefs).csv,,,2026-12-16,2026-01-22,,
