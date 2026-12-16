@@ -73,6 +73,8 @@ local-planning-group,production
 local-resilience-forum,production
 local-resilience-forum-boundary,production
 locally-listed-building,production
+lower-layer-super-output-areas,
+middle-layer-super-output-areas,
 minerals-plan,production
 minerals-plan-boundary,production
 national-nature-reserve,production
@@ -81,6 +83,7 @@ national-park-authority,production
 nature-improvement-area,production
 nonprofit,production
 nutrient-neutrality-catchment,production
+output-areas,
 ownership-status,production
 parish,production
 park-and-garden,production

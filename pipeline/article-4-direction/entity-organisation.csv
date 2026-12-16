@@ -68,6 +68,7 @@ article-4-direction,6100406,6100408,local-authority:LBH
 article-4-direction,6101500,6101730,local-authority:LCE
 article-4-direction,6102377,6102377,local-authority:LDS
 article-4-direction,6102378,6102434,local-authority:LEW
+article-4-direction,6103794,6103796,local-authority:LIF
 article-4-direction,6100369,6100369,local-authority:LND
 article-4-direction,6103760,6103765,local-authority:LUT
 article-4-direction,6102504,6102588,local-authority:MAI
@@ -146,6 +147,7 @@ article-4-direction-area,7010010945,7010010961,local-authority:BEX
 article-4-direction-area,7010002534,7010002546,local-authority:BIR
 article-4-direction-area,7010002550,7010002597,local-authority:BNE
 article-4-direction-area,7010009955,7010009960,local-authority:BPL
+article-4-direction-area,7010010975,7010010987,local-authority:BRA
 article-4-direction-area,7010010727,7010010733,local-authority:BRD
 article-4-direction-area,7010005018,7010005045,local-authority:BRO
 article-4-direction-area,7010004280,7010004295,local-authority:BST
@@ -271,6 +273,7 @@ article-4-direction-area,7010007518,7010007523,local-authority:SFT
 article-4-direction-area,7010005129,7010005130,local-authority:SGC
 article-4-direction-area,7010009205,7010009234,local-authority:SKP
 article-4-direction-area,7010007430,7010007432,local-authority:SLF
+article-4-direction-area,7010010988,7010011016,local-authority:SND
 article-4-direction-area,7010005046,7010005100,local-authority:SNO
 article-4-direction-area,7010007426,7010007429,local-authority:SPE
 article-4-direction-area,7010004773,7010004787,local-authority:SST

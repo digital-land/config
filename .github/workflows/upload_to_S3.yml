@@ -28,7 +28,9 @@ jobs:
             if (context.payload?.inputs?.environment) return [context.payload?.inputs?.environment];
             const {data: {environments}} = 
               await github.request(`GET /repos/${process.env.GITHUB_REPOSITORY}/environments`);
-            return environments.map(e => e.name)
+            return environments
+              .map(e => e.name)
+              .filter(name => ["development", "staging", "production"].includes(name))
 
   upload_to_S3:
     runs-on: ubuntu-latest
@@ -37,6 +39,7 @@ jobs:
       id-token: write
       contents: read
     strategy:
+      fail-fast: false
       matrix:
         environment: ${{ fromJSON(needs.detect-environments.outputs.environments) }}
     environment: ${{ matrix.environment }}
@@ -49,6 +52,9 @@ jobs:
         with:
           role-to-assume: ${{ secrets.DEPLOY_AWS_ROLE_ARN }}
           aws-region: eu-west-2
+
+      - name: Remove endpoints not enabled in ${{ matrix.environment }}
+        run: python3 .github/scripts/filter_endpoints_for_environment.py --environment ${{ matrix.environment }}
 
       - name: Save to S3
         run: |

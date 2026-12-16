@@ -39,6 +39,9 @@ listed-building-outline,29c2a158839842d4315d9280f3181a4273f67f0d349d706cfc3174c3
 listed-building-outline,29c2a158839842d4315d9280f3181a4273f67f0d349d706cfc3174c394b000ff,,GRADE,listed-building-grade,,,
 listed-building-outline,29c2a158839842d4315d9280f3181a4273f67f0d349d706cfc3174c394b000ff,,NAME_,name,,,
 listed-building-outline,29c2a158839842d4315d9280f3181a4273f67f0d349d706cfc3174c394b000ff,,LIST_ENTRY,reference,,,
+listed-building-outline,2a183ae5e74693f91ace5553d7fe3c9b008448375c026e79999f9e4bfa1bf75d,,LB_No,listed-building,,,
+listed-building-outline,2a183ae5e74693f91ace5553d7fe3c9b008448375c026e79999f9e4bfa1bf75d,,ID,reference,,,
+listed-building-outline,2a183ae5e74693f91ace5553d7fe3c9b008448375c026e79999f9e4bfa1bf75d,,ListDate,start-date,,,
 listed-building-outline,2b0ef9c4c1482e0f32139e231a146d52a3cde2e4148db87c13c0b414d981c32a,,attribut_7,description,,,
 listed-building-outline,2b0ef9c4c1482e0f32139e231a146d52a3cde2e4148db87c13c0b414d981c32a,,attribut_4,listed-building-grade,,,
 listed-building-outline,2b0ef9c4c1482e0f32139e231a146d52a3cde2e4148db87c13c0b414d981c32a,,attribut_6,name,,,
@@ -96,6 +99,8 @@ listed-building-outline,ca1c21152437e06805a8a8d07f0a10c285f7e66a620ec7daf15142bd
 listed-building-outline,d3cafd03dbd7a0d307725e8fa0c5900d67f0e70527af5a6635013d938b20197d,,listing_url,document-url,,,
 listed-building-outline,d3cafd03dbd7a0d307725e8fa0c5900d67f0e70527af5a6635013d938b20197d,,details,notes,,,
 listed-building-outline,d3cafd03dbd7a0d307725e8fa0c5900d67f0e70527af5a6635013d938b20197d,,organisation,organisation,,,
+listed-building-outline,dfb92b59aa1c690bda4f7696551bb08a5f03347343c7bb8b8ea9e5b6433a67e1,,LB_REFERENCE,listed-building,2026-12-14,,2026-12-14
+listed-building-outline,dfb92b59aa1c690bda4f7696551bb08a5f03347343c7bb8b8ea9e5b6433a67e1,,OBJECTID,reference,2026-12-14,,2026-12-14
 listed-building-outline,e181663a124522b3f7b1b781e5725d62501da5a2364a8ad26c2c3262ded5176a,,na,IGNORE,2026-06-30,,2026-06-30
 listed-building-outline,e181663a124522b3f7b1b781e5725d62501da5a2364a8ad26c2c3262ded5176a,,listed_bui,listed-building,2026-06-30,,2026-06-30
 listed-building-outline,e5d79f4188020018b0d0c5a66ef53f56b7ce8d6ce12e049585b2f199f987c709,,date_delisted,end-date,2026-03-03,,2026-03-03

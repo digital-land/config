@@ -108,4 +108,6 @@ manage-check: manage-setup
 	PYTHONPATH=$(ASYNC_SRC) $(MANAGE_VENV)bin/python bin/manage_check.py \
 		--collection '$(COLLECTION)' --dataset '$(DATASET)' --organisation '$(ORGANISATION)' \
 		--endpoint-url '$(ENDPOINT_URL)' --documentation-url '$(DOCUMENTATION_URL)' \
-		--organisation-csv $(CACHE_DIR)organisation.csv $(MANAGE_CHECK_FLAGS)
+		--organisation-csv $(CACHE_DIR)organisation.csv $(MANAGE_CHECK_FLAGS) \
+		$(if $(COLUMN_MAPPING),--column-mapping '$(COLUMN_MAPPING)') \
+		$(if $(RESOURCE_FILE),--resource-file '$(RESOURCE_FILE)')

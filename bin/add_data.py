@@ -335,15 +335,20 @@ def append_endpoint(response: dict, collection: str) -> None:
     raw_params = new_entry.get("parameters")
     parameters = json.dumps(raw_params) if raw_params else ""
 
-    row = [
-        new_entry.get("endpoint"),
-        new_entry.get("endpoint-url"),
-        parameters,
-        new_entry.get("plugin"),
-        new_entry.get("entry-date"),
-        new_entry.get("start-date"),
-        new_entry.get("end-date"),
-    ]
+    values = {
+        "endpoint": new_entry.get("endpoint"),
+        "endpoint-url": new_entry.get("endpoint-url"),
+        "parameters": parameters,
+        "plugin": new_entry.get("plugin"),
+        "entry-date": new_entry.get("entry-date"),
+        "start-date": new_entry.get("start-date"),
+        "end-date": new_entry.get("end-date"),
+    }
+    header = list(values)
+    if endpoint_file.exists() and endpoint_file.stat().st_size:
+        with endpoint_file.open(newline="", encoding="utf-8") as f:
+            header = next(csv.reader(f))
+    row = [values.get(column, "") for column in header]
     count = append_csv_rows(endpoint_file, [row])
 
     print(f"Added {count} row(s) to endpoint.csv")
