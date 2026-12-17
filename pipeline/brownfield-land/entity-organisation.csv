@@ -606,6 +606,7 @@ brownfield-land,1713179,1713179,local-authority:GOS
 brownfield-land,1713269,1713271,local-authority:GOS
 brownfield-land,1733636,1733639,local-authority:GOS
 brownfield-land,1735828,1735828,local-authority:GOS
+brownfield-land,1746004,1746006,local-authority:GOS
 brownfield-land,1701232,1701282,local-authority:GRA
 brownfield-land,1715658,1715695,local-authority:GRA
 brownfield-land,1733528,1733542,local-authority:GRA
@@ -1512,6 +1513,7 @@ brownfield-land,1728563,1728564,local-authority:SND
 brownfield-land,1729177,1729192,local-authority:SND
 brownfield-land,1735125,1735147,local-authority:SND
 brownfield-land,1737049,1737063,local-authority:SND
+brownfield-land,1746007,1746013,local-authority:SND
 brownfield-land,1702248,1702270,local-authority:SNO
 brownfield-land,1724663,1724667,local-authority:SNO
 brownfield-land,1725152,1725175,local-authority:SNO
@@ -1841,6 +1843,7 @@ brownfield-land,1728800,1728816,local-authority:WOI
 brownfield-land,1731775,1731778,local-authority:WOI
 brownfield-land,1736755,1736843,local-authority:WOI
 brownfield-land,1745566,1745653,local-authority:WOI
+brownfield-land,1746014,1746022,local-authority:WOI
 brownfield-land,1700773,1700822,local-authority:WOK
 brownfield-land,1716595,1716636,local-authority:WOK
 brownfield-land,1727191,1727193,local-authority:WOK
@@ -1963,6 +1966,3 @@ brownfield-land,1724945,1724947,national-park-authority:Q72617784
 brownfield-land,1721369,1721369,national-park-authority:Q72617890
 brownfield-land,1722291,1722294,national-park-authority:Q72617988
 brownfield-land,1742006,1742006,national-park-authority:Q72617988
-brownfield-land,1746004,1746006,local-authority:GOS
-brownfield-land,1746007,1746013,local-authority:SND
-brownfield-land,1746014,1746022,local-authority:WOI

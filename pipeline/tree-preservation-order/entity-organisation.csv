@@ -20,6 +20,7 @@ tree,7002140627,7002140628,local-authority:BNE
 tree,7002160849,7002160853,local-authority:BNE
 tree,7002247164,7002247164,local-authority:BNE
 tree,7002279644,7002279645,local-authority:BNE
+tree,7002291396,7002296029,local-authority:BRA
 tree,7002064754,7002069634,local-authority:BST
 tree,7002070887,7002070887,local-authority:BST
 tree,7002070915,7002070930,local-authority:BST
@@ -148,6 +149,7 @@ tree,7002281919,7002281923,local-authority:NBL
 tree,7002254508,7002256748,local-authority:NEC
 tree,7002009103,7002016439,local-authority:NET
 tree,7002111394,7002118115,local-authority:NEW
+tree,7002291382,7002291395,local-authority:NEW
 tree,7002038182,7002045165,local-authority:NLN
 tree,7002056764,7002056768,local-authority:NLN
 tree,7002175892,7002177391,local-authority:NNO
@@ -453,6 +455,7 @@ tree-preservation-order,7001151962,7001151962,local-authority:NBL
 tree-preservation-order,7001001211,7001001693,local-authority:NET
 tree-preservation-order,7001138345,7001146550,local-authority:NET
 tree-preservation-order,7001061535,7001063525,local-authority:NEW
+tree-preservation-order,7001153930,7001153942,local-authority:NEW
 tree-preservation-order,7001006967,7001014330,local-authority:NLN
 tree-preservation-order,7001056111,7001056111,local-authority:NLN
 tree-preservation-order,7001079260,7001079853,local-authority:NNO
@@ -527,6 +530,7 @@ tree-preservation-order,7001094676,7001094683,local-authority:SLF
 tree-preservation-order,7001125539,7001125539,local-authority:SLF
 tree-preservation-order,7001126418,7001126418,local-authority:SLF
 tree-preservation-order,7001138341,7001138341,local-authority:SLF
+tree-preservation-order,7001153943,7001159722,local-authority:SND
 tree-preservation-order,7001051485,7001053767,local-authority:SNO
 tree-preservation-order,7001059535,7001061534,local-authority:SPE
 tree-preservation-order,7001064345,7001065300,local-authority:SPE
@@ -733,6 +737,7 @@ tree-preservation-zone,19224531,19224537,local-authority:NET
 tree-preservation-zone,19224710,19224711,local-authority:NET
 tree-preservation-zone,19224751,19224753,local-authority:NET
 tree-preservation-zone,19153978,19155592,local-authority:NEW
+tree-preservation-zone,19227521,19227528,local-authority:NEW
 tree-preservation-zone,19120902,19121281,local-authority:NLN
 tree-preservation-zone,19151109,19151109,local-authority:NLN
 tree-preservation-zone,19173069,19173605,local-authority:NNO
@@ -866,8 +871,3 @@ tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone,19226598,19226609,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
-tree,7002291382,7002291395,local-authority:NEW
-tree-preservation-order,7001153930,7001153942,local-authority:NEW
-tree-preservation-zone,19227521,19227528,local-authority:NEW
-tree-preservation-order,7001153943,7001159722,local-authority:SND
-tree,7002291396,7002296029,local-authority:BRA

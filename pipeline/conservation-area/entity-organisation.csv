@@ -501,6 +501,7 @@ conservation-area,44004252,44004266,local-authority:GRT
 conservation-area,44004268,44004290,local-authority:GRT
 conservation-area,44004293,44004293,local-authority:GRT
 conservation-area,44012970,44012970,local-authority:GRT
+conservation-area,44017793,44017879,local-authority:GRT
 conservation-area,44001382,44001383,local-authority:GRY
 conservation-area,44001385,44001385,local-authority:GRY
 conservation-area,44001393,44001393,local-authority:GRY
@@ -732,6 +733,7 @@ conservation-area,44015156,44015156,local-authority:LEW
 conservation-area,44009265,44009275,local-authority:LIC
 conservation-area,44004925,44004941,local-authority:LIF
 conservation-area,44006275,44006278,local-authority:LIF
+conservation-area,44017880,44017902,local-authority:LIF
 conservation-area,44014307,44014342,local-authority:LIV
 conservation-area,44002494,44002515,local-authority:LND
 conservation-area,44009162,44009165,local-authority:LND
@@ -1859,6 +1861,7 @@ conservation-area-document,6304593,6304638,local-authority:GRA
 conservation-area-document,6316670,6316692,local-authority:GRA
 conservation-area-document,6302066,6302111,local-authority:GRE
 conservation-area-document,6308539,6308587,local-authority:GRT
+conservation-area-document,6318189,6318224,local-authority:GRT
 conservation-area-document,6300684,6300700,local-authority:HAA
 conservation-area-document,6315722,6315736,local-authority:HAA
 conservation-area-document,6316819,6316833,local-authority:HAA
@@ -2111,6 +2114,3 @@ conservation-area-document,6310267,6310283,national-park-authority:Q72617669
 conservation-area-document,6310487,6310520,national-park-authority:Q72617784
 conservation-area-document,6310521,6310738,national-park-authority:Q72617988
 conservation-area-document,6316552,6316661,national-park-authority:Q72617988
-conservation-area-document,6318189,6318224,local-authority:GRT
-conservation-area,44017793,44017879,local-authority:GRT
-conservation-area,44017880,44017902,local-authority:LIF

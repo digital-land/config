@@ -43,6 +43,10 @@ conservation-area,1a6d1c7d4bbb246f6c0dbb8280e13c6f23db307e62980c68d96871e6cf0383
 conservation-area,1a6d1c7d4bbb246f6c0dbb8280e13c6f23db307e62980c68d96871e6cf0383db,,ref,reference,,,
 conservation-area,1a6d1c7d4bbb246f6c0dbb8280e13c6f23db307e62980c68d96871e6cf0383db,,u_id,reference,,,
 conservation-area,1bde62437b23cdd1770de5b468f956ef56e7a3ff8a9c382ce0820296206d2a5d,,organisation,IGNORE,,,
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Designation Date,designation-date,2026-12-17,,2026-12-17
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Document url,document-url,2026-12-17,,2026-12-17
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Documentation url,documentation-url,2026-12-17,,2026-12-17
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Start Date,start-date,2026-12-17,,2026-12-17
 conservation-area,1d8075f3160504d1c38921ec027274c75d854a28f744c8a8cbeee3167ab8211e,,DESI_DATE,designation-date,2026-06-26,,2026-06-26
 conservation-area,1d8075f3160504d1c38921ec027274c75d854a28f744c8a8cbeee3167ab8211e,,CON_DOC2,document-url,2026-06-26,,2026-06-26
 conservation-area,1d8075f3160504d1c38921ec027274c75d854a28f744c8a8cbeee3167ab8211e,,CON_DOC1,documentation-url,2026-06-26,,2026-06-26
@@ -629,7 +633,3 @@ conservation-area-document,f83b9f067c28765c7d7576ac51cef6a74017dcbb406e017cc9e59
 conservation-area-document,fb2653ce8185a2888ac99ae7f6f193c138bddfb066d48072a51492270dddf04a,,organisation,IGNORE,,,
 conservation-area-document,,,organisation,IGNORE,,,
 conservation-area-document,,,entity,IGNORE,,,
-conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Document url,document-url,2026-12-17,,2026-12-17
-conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Documentation url,documentation-url,2026-12-17,,2026-12-17
-conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Designation Date,designation-date,2026-12-17,,2026-12-17
-conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Start Date,start-date,2026-12-17,,2026-12-17
