@@ -629,3 +629,7 @@ conservation-area-document,f83b9f067c28765c7d7576ac51cef6a74017dcbb406e017cc9e59
 conservation-area-document,fb2653ce8185a2888ac99ae7f6f193c138bddfb066d48072a51492270dddf04a,,organisation,IGNORE,,,
 conservation-area-document,,,organisation,IGNORE,,,
 conservation-area-document,,,entity,IGNORE,,,
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Document url,document-url,2026-12-17,,2026-12-17
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Documentation url,documentation-url,2026-12-17,,2026-12-17
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Designation Date,designation-date,2026-12-17,,2026-12-17
+conservation-area,1bf80b70c8a9c8fbba54b40eb0274a1fe8c31ea642f656d76114ded9b56f08be,,Start Date,start-date,2026-12-17,,2026-12-17
