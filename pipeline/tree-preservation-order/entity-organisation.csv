@@ -871,3 +871,7 @@ tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone,19226598,19226609,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
+tree,7002296030,7002296032,local-authority:SPE
+tree-preservation-zone,19227529,19227543,local-authority:SPE
+tree-preservation-order,7001159723,7001159723,local-authority:TOB
+tree,7002296033,7002296033,local-authority:TOB
