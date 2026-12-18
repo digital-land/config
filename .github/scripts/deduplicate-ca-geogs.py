@@ -29,6 +29,9 @@ import tempfile
 
 CHECKS_URL = 'https://files.planning.data.gov.uk/reporting/duplicate_entity_expectation.csv'
 HISTORIC_ENGLAND_ORG = 'government-organisation:PB1164'
+# MHCLG seeded data ranks below Historic England (LPA > HE > MHCLG), so HE entities
+# must never be redirected to MHCLG entities.
+MHCLG_ORG = 'government-organisation:D1342'
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 OLD_ENTITY_PATH = REPO_ROOT / 'pipeline' / 'conservation-area' / 'old-entity.csv'
 
@@ -138,6 +141,9 @@ def historic_england_pairs(df, message):
     """Return conservation-area pairs of the given match type between a Historic
     England entity and a non-Historic England entity.
 
+    Pairs between Historic England and MHCLG are skipped: MHCLG data ranks below
+    Historic England, so it is never a redirect target.
+
     Pairs can be reported either way round, so each pair is oriented so that the
     Historic England entity is always entity_a. Pairs reported in both orientations
     are only returned once.
@@ -150,6 +156,9 @@ def historic_england_pairs(df, message):
             continue
 
         org_a, org_b = row.get('lookup_org_a'), row.get('lookup_org_b')
+        if MHCLG_ORG in (org_a, org_b):
+            continue
+
         if org_a == HISTORIC_ENGLAND_ORG and org_b != HISTORIC_ENGLAND_ORG:
             oriented = row
         elif org_b == HISTORIC_ENGLAND_ORG and org_a != HISTORIC_ENGLAND_ORG:
