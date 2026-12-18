@@ -13,6 +13,7 @@ _spec.loader.exec_module(dedupe)
 HE = dedupe.HISTORIC_ENGLAND_ORG
 HAA = "local-authority:HAA"
 EHA = "local-authority:EHA"
+MHCLG = dedupe.MHCLG_ORG
 
 
 def _check_row(entity_a, entity_b, org_a, org_b, message="complete_match", in_odp="True"):
@@ -78,6 +79,17 @@ def test_historic_england_pairs_ignores_he_to_he_and_non_he_pairs():
     assert dedupe.historic_england_pairs(rows, "complete_match") == []
 
 
+def test_historic_england_pairs_ignores_mhclg_either_way_round():
+    rows = [
+        _check_row("1", "2", HE, MHCLG),
+        _check_row("4", "3", MHCLG, HE),
+        _check_row("5", "6", HE, MHCLG, message="single_match"),
+    ]
+
+    assert dedupe.historic_england_pairs(rows, "complete_match") == []
+    assert dedupe.historic_england_pairs(rows, "single_match") == []
+
+
 # ---------------------------------------------------------------- resolve_complete_matches
 
 def test_resolve_single_match_is_a_plain_redirect():
@@ -87,6 +99,21 @@ def test_resolve_single_match_is_a_plain_redirect():
 
     assert [(r["old-entity"], r["status"], r["entity"]) for r in he_rows] == [("5", "301", "50")]
     assert he_rows[0]["notes"] == "Redirect old entity complete match to LPA entity: local-authority:HAA"
+    assert ambiguous == []
+
+
+def test_resolve_redirects_to_the_lpa_when_he_also_matches_mhclg():
+    """An HE entity matching both an LPA and an MHCLG entity is not ambiguous:
+    MHCLG is ignored, so it redirects to the LPA entity."""
+    rows = [
+        _he_pair("5", "50", HAA),
+        _he_pair("5", "60", MHCLG),
+        _he_pair("7", "70", MHCLG),
+    ]
+
+    he_rows, ambiguous = dedupe.resolve_complete_matches(rows)
+
+    assert [(r["old-entity"], r["entity"]) for r in he_rows] == [("5", "50")]
     assert ambiguous == []
 
 
