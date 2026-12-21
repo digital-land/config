@@ -335,6 +335,7 @@ brownfield-land,1724883,1724895,local-authority:CAN
 brownfield-land,1737816,1737853,local-authority:CAN
 brownfield-land,1741739,1741740,local-authority:CAN
 brownfield-land,1742281,1742285,local-authority:CAN
+brownfield-land,1746079,1746084,local-authority:CAN
 brownfield-land,1721431,1721471,local-authority:CAS
 brownfield-land,1727420,1727420,local-authority:CAS
 brownfield-land,1729874,1729904,local-authority:CAS
@@ -817,6 +818,7 @@ brownfield-land,1733511,1733514,local-authority:HIG
 brownfield-land,1735121,1735124,local-authority:HIG
 brownfield-land,1740368,1740373,local-authority:HIG
 brownfield-land,1741032,1741034,local-authority:HIG
+brownfield-land,1746054,1746056,local-authority:HIG
 brownfield-land,1712283,1712366,local-authority:HIL
 brownfield-land,1733822,1733822,local-authority:HIL
 brownfield-land,1733947,1733947,local-authority:HIL
@@ -1380,6 +1382,7 @@ brownfield-land,1728785,1728792,local-authority:REI
 brownfield-land,1734870,1734912,local-authority:REI
 brownfield-land,1737119,1737122,local-authority:REI
 brownfield-land,1741318,1741324,local-authority:REI
+brownfield-land,1746062,1746066,local-authority:REI
 brownfield-land,1725929,1725930,local-authority:RIB
 brownfield-land,1740401,1740418,local-authority:RIB
 brownfield-land,1741612,1741616,local-authority:RIB
@@ -1406,6 +1409,7 @@ brownfield-land,1721260,1721264,local-authority:ROS
 brownfield-land,1732859,1732862,local-authority:ROS
 brownfield-land,1736177,1736180,local-authority:ROS
 brownfield-land,1741617,1741618,local-authority:ROS
+brownfield-land,1746057,1746061,local-authority:ROS
 brownfield-land,1700210,1700280,local-authority:ROT
 brownfield-land,1711182,1711186,local-authority:ROT
 brownfield-land,1729193,1729204,local-authority:ROT
@@ -1797,6 +1801,7 @@ brownfield-land,1712547,1712565,local-authority:WKF
 brownfield-land,1737575,1737621,local-authority:WKF
 brownfield-land,1741642,1741643,local-authority:WKF
 brownfield-land,1745495,1745565,local-authority:WKF
+brownfield-land,1746067,1746078,local-authority:WKF
 brownfield-land,1725945,1725969,local-authority:WLA
 brownfield-land,1729291,1729291,local-authority:WLA
 brownfield-land,1732023,1732036,local-authority:WLA
@@ -1956,6 +1961,7 @@ brownfield-land,1701601,1701643,national-park-authority:Q4972284
 brownfield-land,1725047,1725049,national-park-authority:Q4972284
 brownfield-land,1737690,1737694,national-park-authority:Q4972284
 brownfield-land,1742086,1742087,national-park-authority:Q4972284
+brownfield-land,1746053,1746053,national-park-authority:Q4972284
 brownfield-land,1706407,1706413,national-park-authority:Q5225646
 brownfield-land,1710981,1711004,national-park-authority:Q72617158
 brownfield-land,1721956,1721957,national-park-authority:Q72617158
@@ -1968,9 +1974,3 @@ brownfield-land,1724945,1724947,national-park-authority:Q72617784
 brownfield-land,1721369,1721369,national-park-authority:Q72617890
 brownfield-land,1722291,1722294,national-park-authority:Q72617988
 brownfield-land,1742006,1742006,national-park-authority:Q72617988
-brownfield-land,1746053,1746053,national-park-authority:Q4972284
-brownfield-land,1746054,1746056,local-authority:HIG
-brownfield-land,1746057,1746061,local-authority:ROS
-brownfield-land,1746062,1746066,local-authority:REI
-brownfield-land,1746067,1746078,local-authority:WKF
-brownfield-land,1746079,1746084,local-authority:CAN
