@@ -81,14 +81,6 @@ def test_retention_names_references_and_spots_a_format_change():
     assert "oldhash" in row["message"]
 
 
-@pytest.mark.parametrize("minimum,status", [(0, "blocked"), (3, "blocked"), (4, "warn")])
-def test_retention_minimum_is_opt_in(minimum, status):
-    old = {n: _site(f"r{n}", name=f"site {n}") for n in (1, 2, 3)}
-    new = {1: old[1], 2: old[2], 10: _site("renamed", name="completely different")}
-    rows = _validate(old, new, ValidationConfig(retention_min_old_entities=minimum))
-    assert _by_code(rows, "low_entity_retention")[0]["status"] == status
-
-
 # duplicates
 
 def test_duplicate_lists_each_existing_entity_once_with_its_reference():

@@ -104,13 +104,6 @@ NON_BLOCKING_STATUSES = {'warn', 'skipped'}
 # examples are seen.
 RETENTION_THRESHOLD = 90
 
-# Retention is a percentage, so on a resource with only a handful of entities a single
-# rename swings it past the threshold (2 of 3 = 66.7%). Below this many previous entities
-# a retention failure is reported as a non-blocking warning instead of blocking. 0 keeps
-# today's behaviour (always block); raise it once a reviewer has agreed what "too small to
-# block on percentage alone" means.
-RETENTION_MIN_OLD_ENTITIES = 0
-
 # A name-only fuzzy match (no geometry overlap) is only informative if the name is
 # distinctive. When the new entity's name matches this many existing entities or more
 # (e.g. every tree in an order sharing the order's name) it says nothing about which one
@@ -147,7 +140,6 @@ class ValidationConfig:
     geometry_overlap_threshold: float = GEOMETRY_OVERLAP_THRESHOLD
     name_similarity_threshold: float = NAME_SIMILARITY_THRESHOLD
     retention_threshold: float = RETENTION_THRESHOLD
-    retention_min_old_entities: int = RETENTION_MIN_OLD_ENTITIES
     name_match_max_old_entities: int = NAME_MATCH_MAX_OLD_ENTITIES
     max_warning_rows_per_code: int = MAX_WARNING_ROWS_PER_CODE
     non_blocking_statuses: frozenset = field(
@@ -1007,26 +999,19 @@ def _collect_validation_rows(current_resource_df, old_resource_df, dataset, reso
         retained_count = len(old_entities & current_entities)
         retention_pct = (retained_count / len(old_entities)) * 100
         if retention_pct < config.retention_threshold:
-            too_small_to_block = len(old_entities) < config.retention_min_old_entities
             validation_rows.append(
                 {
                     'dataset': dataset,
                     'resource': resource,
                     'organisation': organisation_name,
                     'reference': '',
-                    'status': 'warn' if too_small_to_block else 'blocked',
+                    'status': 'blocked',
                     'error_code': 'low_entity_retention',
                     'message': (
                         f"Only {retention_pct:.1f}% of the previous resource's entities "
                         f"({retained_count} of {len(old_entities)}) are still present in the "
                         f"current resource - below the {config.retention_threshold}% "
                         f"retention threshold. "
-                        + (
-                            f"Not blocking: fewer than {config.retention_min_old_entities} "
-                            f"previous entities. "
-                            if too_small_to_block
-                            else ""
-                        )
                         + _describe_reference_changes(
                             old_resource_df,
                             new_resource_only_df,
