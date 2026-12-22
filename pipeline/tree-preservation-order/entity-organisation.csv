@@ -136,6 +136,7 @@ tree,7002129341,7002130911,local-authority:LIV
 tree,7002148325,7002153365,local-authority:MAI
 tree,7002180223,7002185307,local-authority:MAI
 tree,7002224426,7002226472,local-authority:MIK
+tree,7002296244,7002296298,local-authority:MIK
 tree,7002109394,7002111393,local-authority:NBL
 tree,7002132151,7002133727,local-authority:NBL
 tree,7002140570,7002140597,local-authority:NBL
@@ -458,6 +459,7 @@ tree-preservation-order,7001146843,7001146843,local-authority:NBL
 tree-preservation-order,7001151962,7001151962,local-authority:NBL
 tree-preservation-order,7001001211,7001001693,local-authority:NET
 tree-preservation-order,7001138345,7001146550,local-authority:NET
+tree-preservation-order,7001160488,7001160559,local-authority:NET
 tree-preservation-order,7001061535,7001063525,local-authority:NEW
 tree-preservation-order,7001153930,7001153942,local-authority:NEW
 tree-preservation-order,7001006967,7001014330,local-authority:NLN
@@ -540,6 +542,7 @@ tree-preservation-order,7001051485,7001053767,local-authority:SNO
 tree-preservation-order,7001059535,7001061534,local-authority:SPE
 tree-preservation-order,7001064345,7001065300,local-authority:SPE
 tree-preservation-order,7001088880,7001089162,local-authority:SPE
+tree-preservation-order,7001160560,7001160569,local-authority:SPE
 tree-preservation-order,7001063979,7001064266,local-authority:SST
 tree-preservation-order,7001068406,7001068435,local-authority:SST
 tree-preservation-order,7001077471,7001077475,local-authority:SST
@@ -595,6 +598,7 @@ tree-preservation-order,7001058418,7001059103,local-authority:WSM
 tree-preservation-order,7001089618,7001090020,national-park-authority:Q27159704
 tree-preservation-order,7001099503,7001099506,national-park-authority:Q27159704
 tree-preservation-order,7001138334,7001138336,national-park-authority:Q27159704
+tree-preservation-order,7001160485,7001160487,national-park-authority:Q27159704
 tree-preservation-order,7001160381,7001160484,national-park-authority:Q4972284
 tree-preservation-order,7001065301,7001066042,national-park-authority:Q72617158
 tree-preservation-order,7001125541,7001126417,national-park-authority:Q72617988
@@ -882,7 +886,3 @@ tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone,19226598,19226609,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
-tree-preservation-order,7001160485,7001160487,national-park-authority:Q27159704
-tree-preservation-order,7001160488,7001160559,local-authority:NET
-tree-preservation-order,7001160560,7001160569,local-authority:SPE
-tree,7002296244,7002296298,local-authority:MIK

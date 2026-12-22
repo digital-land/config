@@ -513,6 +513,7 @@ local-plan,4220740,4220740,development-corporation:Q72463795
 local-plan,4221211,4221211,government-organisation:D1342
 local-plan,4220010,4220011,local-authority:ADU
 local-plan,4220656,4220656,local-authority:ADU
+local-plan,4221230,4221230,local-authority:ADU
 local-plan,4220141,4220141,local-authority:AMB
 local-plan,4220657,4220657,local-authority:AMB
 local-plan,4220000,4220000,local-authority:ARU
@@ -522,6 +523,7 @@ local-plan,4220085,4220085,local-authority:ASF
 local-plan,4220178,4220179,local-authority:ASF
 local-plan,4220660,4220660,local-authority:ASF
 local-plan,4221108,4221110,local-authority:ASF
+local-plan,4221226,4221226,local-authority:ASF
 local-plan,4220012,4220012,local-authority:ASH
 local-plan,4220176,4220177,local-authority:ASH
 local-plan,4220659,4220659,local-authority:ASH
@@ -784,6 +786,7 @@ local-plan,4220048,4220048,local-authority:EST
 local-plan,4220289,4220289,local-authority:EST
 local-plan,4220736,4220736,local-authority:EST
 local-plan,4221093,4221095,local-authority:EST
+local-plan,4221227,4221227,local-authority:EST
 local-plan,4220298,4220300,local-authority:EXE
 local-plan,4220745,4220745,local-authority:EXE
 local-plan,4221127,4221129,local-authority:EXE
@@ -1151,6 +1154,7 @@ local-plan,4220900,4220900,local-authority:SRI
 local-plan,4220166,4220167,local-authority:SST
 local-plan,4220901,4220901,local-authority:SST
 local-plan,4221020,4221022,local-authority:SST
+local-plan,4221228,4221228,local-authority:SST
 local-plan,4220570,4220572,local-authority:STA
 local-plan,4220909,4220909,local-authority:STA
 local-plan,4221150,4221151,local-authority:STA
@@ -1301,6 +1305,7 @@ local-plan,4220960,4220960,local-authority:WOK
 local-plan,4221059,4221063,local-authority:WOK
 local-plan,4220649,4220649,local-authority:WOT
 local-plan,4220962,4220962,local-authority:WOT
+local-plan,4221229,4221229,local-authority:WOT
 local-plan,4220637,4220638,local-authority:WOX
 local-plan,4220952,4220952,local-authority:WOX
 local-plan,4220105,4220105,local-authority:WRL
@@ -1674,6 +1679,7 @@ minerals-plan,530024,530024,local-authority:HAM
 minerals-plan,530026,530026,local-authority:HEF
 minerals-plan,530073,530074,local-authority:HNS
 minerals-plan,530027,530027,local-authority:HRT
+minerals-plan,530100,530100,local-authority:HRT
 minerals-plan,530069,530069,local-authority:IOS
 minerals-plan,530028,530029,local-authority:KEN
 minerals-plan,530031,530031,local-authority:LAN
@@ -2103,6 +2109,7 @@ plan-timetable,5107962,5107984,local-authority:GRE
 plan-timetable,5100760,5100763,local-authority:GRT
 plan-timetable,5105501,5105523,local-authority:GRT
 plan-timetable,5109975,5109999,local-authority:GRT
+plan-timetable,5111886,5111900,local-authority:GRT
 plan-timetable,5100226,5100227,local-authority:GRY
 plan-timetable,5100231,5100232,local-authority:GRY
 plan-timetable,5100754,5100759,local-authority:GRY
@@ -2167,6 +2174,7 @@ plan-timetable,5100786,5100789,local-authority:HPL
 plan-timetable,5105616,5105638,local-authority:HPL
 plan-timetable,5102830,5102830,local-authority:HRT
 plan-timetable,5103164,5103171,local-authority:HRT
+plan-timetable,5111937,5111951,local-authority:HRT
 plan-timetable,5100943,5100948,local-authority:HRW
 plan-timetable,5106352,5106374,local-authority:HRW
 plan-timetable,5100309,5100309,local-authority:HRY
@@ -2319,6 +2327,7 @@ plan-timetable,5103215,5103228,local-authority:NFK
 plan-timetable,5103406,5103406,local-authority:NGM
 plan-timetable,5107502,5107524,local-authority:NGM
 plan-timetable,5110520,5110531,local-authority:NGM
+plan-timetable,5111874,5111885,local-authority:NGM
 plan-timetable,5101117,5101120,local-authority:NHE
 plan-timetable,5107203,5107225,local-authority:NHE
 plan-timetable,5111353,5111373,local-authority:NHE
@@ -2379,6 +2388,7 @@ plan-timetable,5101199,5101204,local-authority:PEN
 plan-timetable,5102177,5102199,local-authority:PEN
 plan-timetable,5103412,5103413,local-authority:PEN
 plan-timetable,5110442,5110460,local-authority:PEN
+plan-timetable,5111918,5111936,local-authority:PEN
 plan-timetable,5103265,5103267,local-authority:PLY
 plan-timetable,5107663,5107685,local-authority:PLY
 plan-timetable,5110488,5110502,local-authority:PLY
@@ -2589,6 +2599,7 @@ plan-timetable,5101581,5101586,local-authority:TUN
 plan-timetable,5102452,5102474,local-authority:TUN
 plan-timetable,5103439,5103440,local-authority:TUN
 plan-timetable,5110353,5110368,local-authority:TUN
+plan-timetable,5111901,5111917,local-authority:TUN
 plan-timetable,5101000,5101007,local-authority:TWH
 plan-timetable,5106651,5106673,local-authority:TWH
 plan-timetable,5101587,5101588,local-authority:UTT
@@ -2817,6 +2828,7 @@ waste-plan,540031,540031,local-authority:HAM
 waste-plan,540033,540033,local-authority:HEF
 waste-plan,540078,540079,local-authority:HNS
 waste-plan,540034,540035,local-authority:HRT
+waste-plan,540107,540107,local-authority:HRT
 waste-plan,540075,540075,local-authority:IOS
 waste-plan,540036,540037,local-authority:KEN
 waste-plan,540038,540038,local-authority:LAN
@@ -2866,15 +2878,3 @@ waste-plan,540062,540062,local-planning-group:STE-STS
 waste-plan,540065,540067,local-planning-group:SWD-WIL
 waste-plan,540083,540085,national-park-authority:Q72617988
 waste-plan-boundary,580000,580047,government-organisation:D1342
-local-plan,4221226,4221226,local-authority:ASF
-local-plan,4221227,4221227,local-authority:EST
-local-plan,4221228,4221228,local-authority:SST
-plan-timetable,5111874,5111885,local-authority:NGM
-plan-timetable,5111886,5111900,local-authority:GRT
-plan-timetable,5111901,5111917,local-authority:TUN
-plan-timetable,5111918,5111936,local-authority:PEN
-waste-plan,540107,540107,local-authority:HRT
-minerals-plan,530100,530100,local-authority:HRT
-plan-timetable,5111937,5111951,local-authority:HRT
-local-plan,4221229,4221229,local-authority:WOT
-local-plan,4221230,4221230,local-authority:ADU
