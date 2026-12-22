@@ -2866,3 +2866,15 @@ waste-plan,540062,540062,local-planning-group:STE-STS
 waste-plan,540065,540067,local-planning-group:SWD-WIL
 waste-plan,540083,540085,national-park-authority:Q72617988
 waste-plan-boundary,580000,580047,government-organisation:D1342
+local-plan,4221226,4221226,local-authority:ASF
+local-plan,4221227,4221227,local-authority:EST
+local-plan,4221228,4221228,local-authority:SST
+plan-timetable,5111874,5111885,local-authority:NGM
+plan-timetable,5111886,5111900,local-authority:GRT
+plan-timetable,5111901,5111917,local-authority:TUN
+plan-timetable,5111918,5111936,local-authority:PEN
+waste-plan,540107,540107,local-authority:HRT
+minerals-plan,530100,530100,local-authority:HRT
+plan-timetable,5111937,5111951,local-authority:HRT
+local-plan,4221229,4221229,local-authority:WOT
+local-plan,4221230,4221230,local-authority:ADU
