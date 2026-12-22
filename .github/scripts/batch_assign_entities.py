@@ -15,11 +15,18 @@ no trace in the real lookup.csv - this is intentional, not a bug, but it's why a
 completion for it.
 
 Status vocabulary (see ValidationConfig and the per-check functions' 'status' values):
-'assigned' (promoted), 'skipped' (no-op, nothing to promote either way), 'blocked'
+'assigned' (promoted), 'skipped' (nothing was promoted, either because there was nothing
+new or because every new entity was held back - see no_entities_promoted), 'blocked'
 (a data-quality finding stopped promotion - needs a reviewer decision) and 'failed' (a
 pipeline/engineering problem, not a data-quality one - current_resource_empty or an
 unhandled exception). 'warn' is a separate, orthogonal severity tier: logged for
 visibility but never blocking - the resource is still promoted.
+
+The summary CSV is also an interface: reviewers import it into Manage (digital-land/
+config-manager, flagged_resources.py), which needs the eight columns it has now, reads at
+most 50,000 rows / 20 MB, accepts only one batch_assign_summary*.csv per odp/mandated output
+artifact, and lists a resource for review only if it has a 'blocked' row whose error_code it
+knows (ERROR_ABBREVIATIONS). Change any of those there first.
 
 --skip-checks (skip_checks=True) bypasses *all* of the above validation: every check in
 _run_validation, including the current_resource_empty guard and the invalid_uri_issue
@@ -97,6 +104,33 @@ NON_BLOCKING_STATUSES = {'warn', 'skipped'}
 # examples are seen.
 RETENTION_THRESHOLD = 90
 
+# Retention is a percentage, so on a resource with only a handful of entities a single
+# rename swings it past the threshold (2 of 3 = 66.7%). Below this many previous entities
+# a retention failure is reported as a non-blocking warning instead of blocking. 0 keeps
+# today's behaviour (always block); raise it once a reviewer has agreed what "too small to
+# block on percentage alone" means.
+RETENTION_MIN_OLD_ENTITIES = 0
+
+# A name-only fuzzy match (no geometry overlap) is only informative if the name is
+# distinctive. When the new entity's name matches this many existing entities or more
+# (e.g. every tree in an order sharing the order's name) it says nothing about which one
+# the new entity might be a churned copy of, so the warning is dropped.
+NAME_MATCH_MAX_OLD_ENTITIES = 5
+
+# Maximum non-blocking ('warn') rows kept per resource per error_code in the summary CSV.
+# Anything beyond it is replaced by one "N more" row and written to
+# batch_assign_detail_<scope>.csv, so the summary stays readable and within the 50,000 row
+# / 20 MB limits of Manage's Assign entities import. 'blocked' and 'failed' rows are never
+# capped - 'blocked' rows are what Manage builds its review list from. 0 disables the cap.
+MAX_WARNING_ROWS_PER_CODE = 50
+
+# Resources that were blocked, failed or had entities held back, one hash per line. The
+# workflow uses it to upload only those resources' transformed output as diagnostics.
+DIAGNOSTICS_RESOURCES_FILE = "diagnostics_resources.txt"
+
+# How many references/entity ids a single message lists before saying "(+N more)".
+MAX_LISTED_ITEMS = 10
+
 
 @dataclass(frozen=True)
 class ValidationConfig:
@@ -113,6 +147,9 @@ class ValidationConfig:
     geometry_overlap_threshold: float = GEOMETRY_OVERLAP_THRESHOLD
     name_similarity_threshold: float = NAME_SIMILARITY_THRESHOLD
     retention_threshold: float = RETENTION_THRESHOLD
+    retention_min_old_entities: int = RETENTION_MIN_OLD_ENTITIES
+    name_match_max_old_entities: int = NAME_MATCH_MAX_OLD_ENTITIES
+    max_warning_rows_per_code: int = MAX_WARNING_ROWS_PER_CODE
     non_blocking_statuses: frozenset = field(
         default_factory=lambda: frozenset(NON_BLOCKING_STATUSES)
     )
@@ -462,15 +499,49 @@ def _missing_metadata_frame(df):
     return frame
 
 
+def _format_list(items, limit=MAX_LISTED_ITEMS):
+    """Join items for a message, capped so one row can never be hundreds of characters of
+    repetition - the remainder is summarised as "(+N more)"."""
+    items = list(items)
+    shown = ', '.join(str(item) for item in items[:limit])
+    return shown + (f" (+{len(items) - limit} more)" if len(items) > limit else '')
+
+
+def _normalise_reference(value):
+    """Case- and punctuation-insensitive form of a reference, used only to spot a
+    reference scheme change (e.g. 22/36513/REM -> 2236513REM) - never to match lookups."""
+    return re.sub(r'[^a-z0-9]', '', str(value).lower())
+
+
+def _entity_reference_map(df):
+    """entity -> reference for a long-format transformed frame (empty dict if none)."""
+    if df is None or df.empty or 'field' not in df.columns:
+        return {}
+    refs = df[df['field'] == 'reference'][['entity', 'value']].drop_duplicates('entity')
+    return dict(zip(refs['entity'].astype(str), refs['value'].fillna('').astype(str)))
+
+
 def _duplicate_error_rows(matches, dataset, resource, error_code, message_factory):
     if matches.empty:
         return []
 
     matches = matches.copy()
-    matches['entity_list'] = (
-        matches.groupby('fingerprint')['entity_old']
-        .transform(lambda x: ', '.join(x.astype(str)))
-    )
+    if 'reference_old' not in matches.columns:
+        matches['reference_old'] = ''
+    # Each existing entity once, with its reference, rather than once per matching new
+    # entity (the merge repeats an old entity for every new row it matches).
+    entity_lists = {
+        fingerprint: _format_list(
+            dict.fromkeys(
+                f"{entity} (reference {reference})" if reference else str(entity)
+                for entity, reference in zip(
+                    group['entity_old'].astype(str), group['reference_old'].fillna('').astype(str)
+                )
+            )
+        )
+        for fingerprint, group in matches.groupby('fingerprint')
+    }
+    matches['entity_list'] = matches['fingerprint'].map(entity_lists)
     matches = matches.drop_duplicates('fingerprint')
 
     return [
@@ -541,8 +612,8 @@ def _possible_reference_churn_fuzzy_match_rows(old_df, new_df, dataset, resource
         call rather than a nested loop - both make this cheap enough for large datasets, but
         the geometry side is still the most expensive part of this check at real scale.
     """
-    old_fields = _extract_field_values(old_df, ['geometry', 'name'])
-    new_fields = _extract_field_values(new_df, ['geometry', 'name'])
+    old_fields = _extract_field_values(old_df, ['geometry', 'name', 'reference'])
+    new_fields = _extract_field_values(new_df, ['geometry', 'name', 'reference', 'organisation'])
 
     if old_fields.empty or new_fields.empty:
         return []
@@ -559,6 +630,14 @@ def _possible_reference_churn_fuzzy_match_rows(old_df, new_df, dataset, resource
         if any(old_names) and any(new_names)
         else None
     )
+
+    old_references = dict(
+        zip(old_fields['entity'].astype(str), old_fields['reference'].fillna('').astype(str))
+    )
+
+    def _describe(entity):
+        reference = old_references.get(str(entity), '')
+        return f"entity {entity} [reference {reference}]" if reference else f"entity {entity}"
 
     rows = []
     for i, (_, new_row) in enumerate(new_fields.iterrows()):
@@ -590,22 +669,42 @@ def _possible_reference_churn_fuzzy_match_rows(old_df, new_df, dataset, resource
         if not (geom_hit or name_hit):
             continue
 
+        # A name that matches many existing entities can't point at any one of them, so
+        # on its own it isn't evidence of churn (it's e.g. a shared order name).
+        if (
+            name_hit
+            and not geom_hit
+            and config.name_match_max_old_entities > 0
+            and (name_scores[i] >= config.name_similarity_threshold).sum() >= config.name_match_max_old_entities
+        ):
+            continue
+
         reasons = []
         if geom_hit:
-            reasons.append(f"geometry overlap {geom_overlap:.0%} with entity {geom_entity}")
+            reasons.append(f"geometry overlap {geom_overlap:.0%} with {_describe(geom_entity)}")
         if name_hit:
-            reasons.append(f"name similarity {name_score:.0f}/100 with entity {name_entity}")
+            reasons.append(f"name similarity {name_score:.0f}/100 with {_describe(name_entity)}")
+
+        new_reference = new_row.get('reference')
+        new_reference = new_reference if isinstance(new_reference, str) else ''
+        new_organisation = new_row.get('organisation')
+        new_organisation = new_organisation if isinstance(new_organisation, str) else ''
+        # The new entity's number is the scratch cache's provisional one: it restarts for
+        # every resource, so it can coincide with a different resource's promoted entity.
+        new_label = f"Entity {new_row['entity']} (provisional number" + (
+            f", reference {new_reference})" if new_reference else ")"
+        )
 
         rows.append(
             {
                 'dataset': dataset,
                 'resource': resource,
-                'organisation': '',
-                'reference': '',
+                'organisation': new_organisation,
+                'reference': new_reference,
                 'status': 'warn',
                 'error_code': 'possible_reference_churn_fuzzy_match',
                 'message': (
-                    f"Entity {new_row['entity']} is a possible match for an existing entity "
+                    f"{new_label} is a possible match for an existing entity "
                     f"({'; '.join(reasons)}) - review before treating as genuinely new."
                 ),
             }
@@ -672,28 +771,39 @@ def _duplicate_reference_organisation_in_new_resource_error_rows(df, dataset, re
     ]
 
 
-def _missing_organisation_error_rows(df, dataset, resource):
-    """ 
+def _missing_organisation_error_rows(df, dataset, resource, new_entity_ids, organisation_name=''):
+    """
         Non-blocking: a missing organisation doesn't stop an entity being assigned
         (PrintLookupPhase only requires prefix + reference), unlike a missing reference.
         Still logged so it stays visible, per the pipeline's own "missing value" (error,
         not critical) treatment of this condition.
+
+        Only new entities are considered: an entity already in the lookup keeps whatever
+        organisation it has, and some datasets leave it blank on purpose (listed-building),
+        so checking every row reported hundreds of thousands of rows nobody can act on.
+        One row per resource with a count and sample, not one per entity.
     """
-    missing = df[(df['organisation'].isna()) | (df['organisation'] == '')]
+    is_new = df['entity'].isin(new_entity_ids)
+    is_missing = df['organisation'].isna() | (df['organisation'].astype(str).str.strip() == '')
+    missing = df[is_new & is_missing]
+    if missing.empty:
+        return []
+    references = missing['reference'].fillna('').astype(str).tolist()
     return [
         {
             'dataset': dataset,
             'resource': resource,
-            'organisation': missing_row.get('organisation', ''),
-            'reference': missing_row.get('reference', ''),
+            'organisation': organisation_name,
+            'reference': references[0] if len(references) == 1 else '',
             'status': 'warn',
             'error_code': 'missing_organisation',
             'message': (
-                f"Missing organisation for entity {missing_row.get('entity')} "
-                f"with reference {missing_row.get('reference')} in current transformed rows."
+                f"Missing organisation for {len(missing)} new "
+                f"entit{'y' if len(missing) == 1 else 'ies'} (references: {_format_list(references)}). "
+                f"New entities without an organisation are not promoted, except for "
+                f"single-source listed-building - fix the organisation at source."
             ),
         }
-        for _, missing_row in missing.iterrows()
     ]
 
 
@@ -740,6 +850,41 @@ def _missing_reference_error_rows(df, dataset, resource):
         }
         for _, missing_row in missing.iterrows()
     ]
+
+
+def _describe_reference_changes(old_df, new_df, missing_entities):
+    """
+    Say which references disappeared and which appeared, so a reviewer can tell a rename
+    or a reference scheme change from genuine removals without diffing resources. Where
+    a missing reference matches a new one once case and punctuation are ignored, that's
+    called out, since those can be re-keyed or redirected rather than assigned afresh.
+    """
+    old_references = _entity_reference_map(old_df)
+    missing = [old_references.get(str(e), '') for e in sorted(missing_entities, key=str)]
+    missing = [r for r in missing if r]
+    added = [r for r in _entity_reference_map(new_df).values() if r]
+    if not missing and not added:
+        return ""
+
+    parts = []
+    if missing:
+        parts.append(f"Missing references: {_format_list(missing)}. ")
+    if added:
+        parts.append(f"New references: {_format_list(added)}. ")
+
+    added_by_normalised = {_normalise_reference(r): r for r in added if _normalise_reference(r)}
+    renamed = [
+        (r, added_by_normalised[_normalise_reference(r)])
+        for r in missing
+        if _normalise_reference(r) in added_by_normalised
+    ]
+    if renamed:
+        parts.append(
+            f"{len(renamed)} of the {len(missing)} missing references match a new one once "
+            f"case and punctuation are ignored ({_format_list(f'{old} -> {new}' for old, new in renamed)}) "
+            f"- likely a reference format change. "
+        )
+    return "".join(parts)
 
 
 def _collect_validation_rows(current_resource_df, old_resource_df, dataset, resource, old_resource_hash, config, organisation_name='', endpoint_has_history=True, pre_dataset_entities=frozenset()):
@@ -862,19 +1007,32 @@ def _collect_validation_rows(current_resource_df, old_resource_df, dataset, reso
         retained_count = len(old_entities & current_entities)
         retention_pct = (retained_count / len(old_entities)) * 100
         if retention_pct < config.retention_threshold:
+            too_small_to_block = len(old_entities) < config.retention_min_old_entities
             validation_rows.append(
                 {
                     'dataset': dataset,
                     'resource': resource,
                     'organisation': organisation_name,
                     'reference': '',
-                    'status': 'blocked',
+                    'status': 'warn' if too_small_to_block else 'blocked',
                     'error_code': 'low_entity_retention',
                     'message': (
                         f"Only {retention_pct:.1f}% of the previous resource's entities "
                         f"({retained_count} of {len(old_entities)}) are still present in the "
                         f"current resource - below the {config.retention_threshold}% "
-                        f"retention threshold. Old resource hash: {old_resource_hash}."
+                        f"retention threshold. "
+                        + (
+                            f"Not blocking: fewer than {config.retention_min_old_entities} "
+                            f"previous entities. "
+                            if too_small_to_block
+                            else ""
+                        )
+                        + _describe_reference_changes(
+                            old_resource_df,
+                            new_resource_only_df,
+                            old_entities - current_entities,
+                        )
+                        + f"Old resource hash: {old_resource_hash}."
                     ),
                 }
             )
@@ -924,7 +1082,9 @@ def _collect_validation_rows(current_resource_df, old_resource_df, dataset, reso
     metadata_frame = _missing_metadata_frame(current_resource_df)
     
     # Check for missing organisation or reference fields in the current resource
-    validation_rows.extend(_missing_organisation_error_rows(metadata_frame, dataset, resource))
+    validation_rows.extend(
+        _missing_organisation_error_rows(metadata_frame, dataset, resource, new_entity_ids, organisation_name)
+    )
     
     # Check for missing reference fields in the current resource
     validation_rows.extend(_missing_reference_error_rows(metadata_frame, dataset, resource))
@@ -1114,17 +1274,95 @@ def _run_validation(current_resource_df, old_resource_df, old_resource_hash, dat
     return output_rows, invalid_uri_entities, new_entities
 
 
+def _cap_warning_rows(rows, limit, detail_filename):
+    """
+    Keep at most `limit` 'warn' rows per error_code for one resource, replacing the rest
+    with a single row saying how many were left out. Other statuses always pass through.
+
+    :return: (rows for the summary, rows left out of it)
+    """
+    if limit <= 0:
+        return rows, []
+    kept, overflow, seen = [], {}, {}
+    for row in rows:
+        code = row.get('error_code')
+        if row.get('status') == 'warn':
+            seen[code] = seen.get(code, 0) + 1
+            if seen[code] > limit:
+                overflow.setdefault(code, []).append(row)
+                continue
+        kept.append(row)
+    for code, omitted in overflow.items():
+        kept.append(
+            {
+                **omitted[0],
+                'reference': '',
+                'message': (
+                    f"{len(omitted)} more {code} rows for this resource ({seen[code]} in total) "
+                    f"are in {detail_filename} in the diagnostics artifact."
+                ),
+            }
+        )
+    return kept, [row for omitted in overflow.values() for row in omitted]
+
+
+def _describe_entities(entities):
+    """'100', or '100 to 105' - with the count alongside, enough to find them in lookup.csv."""
+    ordered = sorted(int(entity) for entity in entities)
+    return str(ordered[0]) if len(ordered) == 1 else f"{ordered[0]} to {ordered[-1]}"
+
+
+def _outcome_row(dataset, resource, organisation_name, promoted, invalid_uri_entities, blank_org_entities):
+    """
+    The resource's final row, built from what _promote actually wrote to lookup.csv rather
+    than from what was identified before it ran, so an entity can't be reported as both
+    excluded and assigned.
+    """
+    invalid_uri = {str(entity) for entity in invalid_uri_entities}
+    blank_org = {str(entity) for entity in blank_org_entities} - invalid_uri
+    held_back = len(invalid_uri) + len(blank_org)
+    held_back_text = (
+        f"{held_back} held back ({len(invalid_uri)} invalid URI, {len(blank_org)} no organisation)"
+    )
+    row = {
+        "dataset": dataset,
+        "resource": resource,
+        "organisation": organisation_name,
+        "reference": "",
+        "status": "assigned",
+        "entities_created": len(promoted),
+        "error_code": "",
+    }
+    if held_back and not promoted:
+        # 'skipped' rather than a new status: Manage and the commit step both already treat
+        # it as "nothing was promoted, nothing to review".
+        return {
+            **row,
+            "status": "skipped",
+            "error_code": "no_entities_promoted",
+            "message": f"No entities promoted: {held_back_text}. Fix at source.",
+        }
+    if not promoted:
+        return {**row, "message": "Processed successfully. No new entities to promote."}
+    message = f"Entities assigned successfully. {len(promoted)} promoted ({_describe_entities(promoted)})"
+    return {**row, "message": f"{message}, {held_back_text}." if held_back else f"{message}."}
+
+
 def _promote(cache_dir, collection_name, dataset, organisation_name, scope, lookup_path, invalid_uri_entities, pre_dataset_entities):
     """
     Copy the newly-assigned entities from the cache lookup.csv into the real one
     (excluding any invalid_uri_entities and any new entity with no organisation, so
     they're left unresolved and resurface next run until the data is fixed upstream),
     and append new entity-number ranges to entity-organisation.csv.
+
+    :return: (promoted_entities, blank_org_entities) - the entities this call actually
+        added to the real lookup.csv, and the new ones left out for having no organisation.
     """
     cache_lookup_path = cache_dir / "assign_entities" / collection_name / "pipeline" / "lookup.csv"
     real_lookup_path = Path("pipeline") / collection_name / "lookup.csv"
     cache_lookup_df = pd.read_csv(cache_lookup_path, dtype=str)
     excluded_entities = set(invalid_uri_entities)
+    blank_org_entities = set()
     # A new entity whose own row has no organisation (missing_organisation, e.g. a
     # blank or unrecognised OrganisationURI) isn't promoted. Lookups are keyed on
     # (prefix, organisation, reference): backfilling the endpoint's organisation meant
@@ -1187,6 +1425,8 @@ def _promote(cache_dir, collection_name, dataset, organisation_name, scope, look
                 writer.writerow([dataset, min_entity, max_entity, org_value])
                 print(f"\033[95mAppended entity range {min_entity}-{max_entity} for {org_value} to {entity_org_file}\033[0m")
 
+    return new_dataset_entities, blank_org_entities
+
 
 def _append_output_rows(output_df, output_rows):
     """Accumulate a resource's findings into the running summary frame."""
@@ -1229,6 +1469,14 @@ def process_csv(scope, resource_dir, issue_summary_df, cache_dir, skip_checks=Fa
     cache_dir = Path(cache_dir)
     failed_downloads = []
     successful_resources = []
+    # Resources a reviewer may need to look into - see DIAGNOSTICS_RESOURCES_FILE.
+    diagnostics_resources = []
+    detail_rows = []
+    file_suffix = f"{scope}_batch_{start_batch}" if batch_size > 0 else scope
+    summary_filename = f"batch_assign_summary_{file_suffix}.csv"
+    # Deliberately not batch_assign_summary*: Manage rejects an output artifact holding more
+    # than one file matching that pattern.
+    detail_filename = f"batch_assign_detail_{file_suffix}.csv"
     output_df = pd.DataFrame(columns=["dataset", "resource", "organisation", "reference", "status", "entities_created", "error_code", "message"])
     
     # Batch fetch all old resource hashes at once to reduce API calls
@@ -1307,25 +1555,19 @@ def process_csv(scope, resource_dir, issue_summary_df, cache_dir, skip_checks=Fa
                     pre_dataset_entities,
                 )
 
+                output_rows, overflow_rows = _cap_warning_rows(
+                    output_rows, validation_config.max_warning_rows_per_code, detail_filename
+                )
+                detail_rows.extend(overflow_rows)
+
                 if any(r.get('status') not in validation_config.non_blocking_statuses for r in output_rows):
+                    diagnostics_resources.append(resource)
                     output_df = _append_output_rows(output_df, output_rows)
                     continue
 
-                output_rows.append(
-                    {
-                        "dataset": dataset,
-                        "resource": resource,
-                        "organisation": organisation_name,
-                        "reference": "",
-                        "status": "assigned",
-                        "entities_created": len(new_entities),
-                        "error_code": "",
-                        "message": f"Entities assigned successfully. [{sorted(new_entities)[-5:]}]",
-                    }
-                )
                 output_df = _append_output_rows(output_df, output_rows)
 
-                _promote(
+                promoted_entities, blank_org_entities = _promote(
                     cache_dir,
                     collection_name,
                     dataset,
@@ -1335,7 +1577,22 @@ def process_csv(scope, resource_dir, issue_summary_df, cache_dir, skip_checks=Fa
                     invalid_uri_entities,
                     pre_dataset_entities,
                 )
-                print(f"\nEntities assigned successfully for resource: {resource}. ")
+                output_df = _append_output_rows(
+                    output_df,
+                    [
+                        _outcome_row(
+                            dataset,
+                            resource,
+                            organisation_name,
+                            promoted_entities,
+                            invalid_uri_entities,
+                            blank_org_entities,
+                        )
+                    ],
+                )
+                if invalid_uri_entities or blank_org_entities:
+                    diagnostics_resources.append(resource)
+                print(f"\nPromoted {len(promoted_entities)} entities for resource: {resource}. ")
                 successful_resources.append(resource_path)
 
             except Exception as e:
@@ -1343,6 +1600,7 @@ def process_csv(scope, resource_dir, issue_summary_df, cache_dir, skip_checks=Fa
                 # finding a reviewer can action - 'failed', same as current_resource_empty,
                 # rather than 'blocked'.
                 print(f"Failed to assign entities for resource: {resource}")
+                diagnostics_resources.append(resource)
                 logging.error(f"Error: {str(e)}", exc_info=True)
                 output_df = pd.concat([output_df, pd.DataFrame([{
                     "dataset": dataset,
@@ -1361,12 +1619,12 @@ def process_csv(scope, resource_dir, issue_summary_df, cache_dir, skip_checks=Fa
         # the written file is what Manage and the GitHub Actions artifact actually see.
         output_df["entities_created"] = output_df["entities_created"].fillna(0).astype(int)
 
-        summary_filename = (
-            f"batch_assign_summary_{scope}_batch_{start_batch}.csv"
-            if batch_size > 0
-            else f"batch_assign_summary_{scope}.csv"
-        )
         output_df.to_csv(summary_filename, index=False)
+        if detail_rows:
+            pd.DataFrame(detail_rows).to_csv(detail_filename, index=False)
+        # Appended, not overwritten, so a run split into batches keeps every batch's.
+        with open(DIAGNOSTICS_RESOURCES_FILE, "a") as f:
+            f.writelines(f"{resource}\n" for resource in diagnostics_resources)
         _cleanup_resource_dir(resource_dir, successful_resources)
 
     # Summary of results
