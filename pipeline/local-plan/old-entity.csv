@@ -3330,3 +3330,5 @@ old-entity,status,entity,notes,end-date,entry-date,start-date
 4221110,301,4221226,Reference changed (ashford-local-plan-2043 to ashford-local-plan-2044) - redirect to new entity,,,
 4221095,301,4221227,Reference changed (east-staffordshire-borough-council-new-local-plan to east-staffordshire-borough-council-new-local-plan-2043) - redirect to new entity,,,
 4221021,301,4221228,Reference changed (south-staffordshire-council-new-local-plan-2029 to south-staffordshire-council-emerging-local-plan-2029) - redirect to new entity,,,
+4220656,410,,Retiring fake MHCLG template data for local-authority:ADU-local-plan,,2026-12-22,
+4220962,410,,Retiring fake MHCLG template data for local-authority:WOT-local-plan,,2026-12-22,
