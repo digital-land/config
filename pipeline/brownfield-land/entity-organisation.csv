@@ -1061,6 +1061,7 @@ brownfield-land,1733383,1733410,local-authority:KIR
 brownfield-land,1735989,1736000,local-authority:KIR
 brownfield-land,1740374,1740385,local-authority:KIR
 brownfield-land,1741575,1741594,local-authority:KIR
+brownfield-land,1746305,1746307,local-authority:KIR
 brownfield-land,1715110,1715189,local-authority:KTT
 brownfield-land,1735453,1735499,local-authority:KTT
 brownfield-land,1707304,1707345,local-authority:KWL
@@ -1368,6 +1369,7 @@ brownfield-land,1712619,1712661,local-authority:RCC
 brownfield-land,1717673,1717673,local-authority:RCC
 brownfield-land,1722190,1722195,local-authority:RCC
 brownfield-land,1733823,1733832,local-authority:RCC
+brownfield-land,1746308,1746310,local-authority:RCC
 brownfield-land,1710871,1710980,local-authority:RCH
 brownfield-land,1718296,1718339,local-authority:RCH
 brownfield-land,1709570,1709755,local-authority:RDB
@@ -1981,5 +1983,3 @@ brownfield-land,1724945,1724947,national-park-authority:Q72617784
 brownfield-land,1721369,1721369,national-park-authority:Q72617890
 brownfield-land,1722291,1722294,national-park-authority:Q72617988
 brownfield-land,1742006,1742006,national-park-authority:Q72617988
-brownfield-land,1746305,1746307,local-authority:KIR
-brownfield-land,1746308,1746310,local-authority:RCC

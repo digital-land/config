@@ -276,6 +276,7 @@ tree,7002252841,7002252842,local-authority:TOB
 tree,7002296033,7002296033,local-authority:TOB
 tree,7002077537,7002079305,local-authority:TWH
 tree,7002226886,7002226894,local-authority:TWH
+tree,7002296299,7002296301,local-authority:TWH
 tree,7002236873,7002242143,local-authority:UTT
 tree,7002026162,7002029381,local-authority:WBK
 tree,7002049987,7002049988,local-authority:WBK
@@ -417,6 +418,7 @@ tree-preservation-order,7001089164,7001089277,local-authority:HAL
 tree-preservation-order,7001146735,7001146735,local-authority:HAL
 tree-preservation-order,7001146842,7001146842,local-authority:HAL
 tree-preservation-order,7001090021,7001090238,local-authority:HAR
+tree-preservation-order,7001160570,7001161224,local-authority:HCK
 tree-preservation-order,7001091195,7001091925,local-authority:HIL
 tree-preservation-order,7001023960,7001025264,local-authority:HOR
 tree-preservation-order,7001078475,7001078475,local-authority:HOR
@@ -886,5 +888,3 @@ tree-preservation-zone,19205275,19205826,national-park-authority:Q72617988
 tree-preservation-zone,19216695,19216734,national-park-authority:Q72617988
 tree-preservation-zone,19226598,19226609,national-park-authority:Q72617988
 tree-preservation-zone-type,18100000,18100002,government-organisation:D1342
-tree,7002296299,7002296301,local-authority:TWH
-tree-preservation-order,7001160570,7001161224,local-authority:HCK

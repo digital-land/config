@@ -15,6 +15,7 @@ article-4-direction,6103817,6103826,local-authority:BOL
 article-4-direction,6103827,6103834,local-authority:BOS
 article-4-direction,6103835,6103836,local-authority:BPC
 article-4-direction,6103595,6103600,local-authority:BPL
+article-4-direction,6104478,6104483,local-authority:BRC
 article-4-direction,6103642,6103648,local-authority:BRD
 article-4-direction,6100409,6100491,local-authority:BRO
 article-4-direction,6103009,6103116,local-authority:BRY
@@ -202,6 +203,7 @@ article-4-direction-area,7010011047,7010011054,local-authority:BOS
 article-4-direction-area,7010011055,7010011056,local-authority:BPC
 article-4-direction-area,7010009955,7010009960,local-authority:BPL
 article-4-direction-area,7010010975,7010010987,local-authority:BRA
+article-4-direction-area,7010011734,7010011739,local-authority:BRC
 article-4-direction-area,7010010727,7010010733,local-authority:BRD
 article-4-direction-area,7010005018,7010005045,local-authority:BRO
 article-4-direction-area,7010004280,7010004295,local-authority:BST
@@ -401,5 +403,3 @@ article-4-direction-area,7010011654,7010011684,national-park-authority:Q4972284
 article-4-direction-area,7010006887,7010006912,national-park-authority:Q72617158
 article-4-direction-area,7010011685,7010011733,national-park-authority:Q72617669
 article-4-direction-area,7010010088,7010010113,national-park-authority:Q72617988
-article-4-direction-area,7010011734,7010011739,local-authority:BRC
-article-4-direction,6104478,6104483,local-authority:BRC
