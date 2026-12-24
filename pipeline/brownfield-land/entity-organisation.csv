@@ -460,6 +460,7 @@ brownfield-land,1734666,1734666,local-authority:CRW
 brownfield-land,1735722,1735730,local-authority:CRW
 brownfield-land,1737355,1737357,local-authority:CRW
 brownfield-land,1741737,1741738,local-authority:CRW
+brownfield-land,1746333,1746333,local-authority:CRW
 brownfield-land,1707841,1708072,local-authority:CRY
 brownfield-land,1726457,1726733,local-authority:CRY
 brownfield-land,1727150,1727190,local-authority:CRY
@@ -1401,6 +1402,7 @@ brownfield-land,1732871,1732877,local-authority:RIC
 brownfield-land,1734913,1734923,local-authority:RIC
 brownfield-land,1737415,1737422,local-authority:RIC
 brownfield-land,1741181,1741190,local-authority:RIC
+brownfield-land,1746320,1746322,local-authority:RIC
 brownfield-land,1707760,1707781,local-authority:ROC
 brownfield-land,1728397,1728405,local-authority:ROC
 brownfield-land,1712963,1713007,local-authority:ROH
@@ -1590,6 +1592,7 @@ brownfield-land,1734662,1734662,local-authority:STR
 brownfield-land,1716420,1716433,local-authority:STT
 brownfield-land,1729170,1729176,local-authority:STT
 brownfield-land,1731205,1731210,local-authority:STT
+brownfield-land,1746311,1746319,local-authority:STT
 brownfield-land,1718033,1718053,local-authority:STV
 brownfield-land,1710847,1710870,local-authority:STY
 brownfield-land,1731514,1731559,local-authority:STY
@@ -1837,6 +1840,7 @@ brownfield-land,1731779,1731857,local-authority:WND
 brownfield-land,1736731,1736754,local-authority:WND
 brownfield-land,1739332,1739343,local-authority:WND
 brownfield-land,1741649,1741666,local-authority:WND
+brownfield-land,1746323,1746332,local-authority:WND
 brownfield-land,1724963,1724994,local-authority:WNM
 brownfield-land,1740570,1740605,local-authority:WNM
 brownfield-land,1700155,1700162,local-authority:WNUA
@@ -1983,7 +1987,3 @@ brownfield-land,1724945,1724947,national-park-authority:Q72617784
 brownfield-land,1721369,1721369,national-park-authority:Q72617890
 brownfield-land,1722291,1722294,national-park-authority:Q72617988
 brownfield-land,1742006,1742006,national-park-authority:Q72617988
-brownfield-land,1746311,1746319,local-authority:STT
-brownfield-land,1746320,1746322,local-authority:RIC
-brownfield-land,1746323,1746332,local-authority:WND
-brownfield-land,1746333,1746333,local-authority:CRW

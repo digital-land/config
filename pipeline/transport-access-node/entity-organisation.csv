@@ -1,5 +1,2 @@
 dataset,entity-minimum,entity-maximum,organisation
-transport-access-node,50000000,50364327,government-organisation:D9
-transport-access-node,50364328,50364329,government-organisation:D9
-transport-access-node,50364330,50364331,government-organisation:D9
-transport-access-node,50364332,50364333,government-organisation:D9
+transport-access-node,50000000,50364333,government-organisation:D9
