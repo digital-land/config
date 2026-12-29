@@ -251,7 +251,7 @@ old-entity,status,entity,notes,end-date,entry-date,start-date
 5100010,301,5111591,Redirecting MHCLG data to authoritative entity (local-authority:BBD)-plan-timetable,,2026-09-30,
 5100041,301,5110025,Redirecting MHCLG data to authoritative entity (local-authority:EHE)-plan-timetable,,2026-07-28,
 5100043,301,5111204,Redirecting MHCLG data to authoritative entity (local-authority:LBH)-plan-timetable,,2026-08-05,
-5100068,301,5110211,Redirecting MHCLG data to authoritative entity (local-authority:EAT)-plan-timetable,,2026-07-28,
+5100068,301,5111789,Redirecting MHCLG data to authoritative entity (local-authority:EAT)-plan-timetable,,2026-07-28,
 5100384,301,5111592,Redirecting MHCLG data to authoritative entity (local-authority:BBD)-plan-timetable,,2026-09-30,
 5100385,301,5111593,Redirecting MHCLG data to authoritative entity (local-authority:BBD)-plan-timetable,,2026-09-30,
 5100386,301,5111594,Redirecting MHCLG data to authoritative entity (local-authority:BBD)-plan-timetable,,2026-09-30,
@@ -3616,3 +3616,4 @@ old-entity,status,entity,notes,end-date,entry-date,start-date
 550016,410,,Isles of Scilly legacy supplementary plan added in error,,2026-09-07,
 550017,410,,Isles of Scilly legacy supplementary plan added in error,,2026-09-07,
 550018,410,,Isles of Scilly legacy supplementary plan added in error,,2026-09-07,
+5110211,301,5111789,Reference changed (eastleigh-borough-council-local-plan-2016-plan-adopted to eastleigh-borough-council-local-plan-2016) - redirect to new entity,,2026-12-29,
