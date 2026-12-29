@@ -443,7 +443,9 @@ def test_process_csv_does_not_promote_entity_with_missing_organisation(
     )
 
     assert failed_downloads == []
-    assert "assigned" in output_df["status"].values
+    # Nothing reached lookup.csv, so it must not be reported (or counted) as assigned.
+    assert output_df["status"].tolist() == ["skipped"]
+    assert output_df["error_code"].tolist() == ["no_entities_promoted"]
     updated_lookup = (tmp_path / "pipeline/test-collection/lookup.csv").read_text()
     assert ",ref1,10," not in updated_lookup, (
         "New entity 10 has no organisation so must not be promoted into lookup.csv"

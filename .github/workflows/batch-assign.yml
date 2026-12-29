@@ -219,6 +219,19 @@ jobs:
           retention-days: 7
           path: batch_assign_summary*.csv
 
+      # The transformed output of every resource can run to hundreds of MB. Keep only the
+      # resources listed as blocked, failed or partly held back. No list means the script
+      # stopped before writing one, so keep everything.
+      - name: Limit diagnostics to resources needing review
+        if: ${{ !cancelled() }}
+        run: |
+          DIR=var/cache/assign_entities/transformed
+          if [ -f diagnostics_resources.txt ] && [ -d "$DIR" ]; then
+            find "$DIR" -name '*.csv' | while read -r file; do
+              grep -qxF "$(basename "$file" .csv)" diagnostics_resources.txt || rm -f "$file"
+            done
+          fi
+
       - name: Upload batch assign diagnostics
         uses: actions/upload-artifact@v4
         with:
@@ -229,6 +242,7 @@ jobs:
             issue_summary.csv
             invalid_uri_issues.csv
             issue_summary_full.csv
+            batch_assign_detail_*.csv
 
   notify:
     runs-on: ubuntu-latest
