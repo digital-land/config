@@ -11,6 +11,22 @@ def test_environment_values_are_valid():
     bad = [r["dataset"] for r in load() if r["environment"] not in ALLOWED]
     assert not bad, f"Invalid environment for: {bad}"
 
+# Blank means today's default behaviour, so only the exceptions are filled in.
+ALLOWED_SETTINGS = {
+    "datasette": {"", "false"},
+    "issue-log": {"", "false"},
+    "facts": {"", "false"},
+    "subdivide-geometry": {"", "true"},
+}
+
+
+def test_setting_values_are_valid():
+    rows = load()
+    for column, allowed in ALLOWED_SETTINGS.items():
+        bad = [r["dataset"] for r in rows if r.get(column) not in allowed]
+        assert not bad, f"Invalid {column} for: {bad}"
+
+
 def test_no_duplicate_datasets():
     names = [r["dataset"] for r in load()]
     assert len(names) == len(set(names))

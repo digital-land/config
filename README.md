@@ -18,6 +18,19 @@ to the fields list in colmun.md.
 
 https://github.com/digital-land/specification/blob/main/content/dataset/combine.csv
 
+## Dataset settings: pipeline/dataset-config.csv
+One row per dataset with a collection. Each column is a processing decision the pipeline reads from here instead of from a list in its code, so a change needs no code change or deploy. A typo changes pipeline behaviour on the next run, so `tests/unit/test_check_dataset_csv.py` checks the allowed values.
+
+| Column | Values | Blank means | Read by |
+|---|---|---|---|
+| `environment` | `production`, `staging`, `development` | not built anywhere | airflow-dags, digital-land-builder-task |
+| `datasette` | `false` | published to Datasette | airflow-dags (the `<dataset>-package` step) |
+| `issue-log` | `false` | issues included in the digital-land database's issue table | digital-land-builder-task (`concat-issues.py`) |
+| `facts` | `false` | entity provenance (facts) published | pyspark-jobs (`EntityPipeline`) |
+| `subdivide-geometry` | `true` | geometry not subdivided in Postgres | pyspark-jobs (`EntityPipeline`) |
+
+Note that blank means today's default for every column except `environment`, where blank means the dataset is not built at all. So only the exceptions need filling in.
+
 ## :warning: Known files not included
 There may be reasons why git is inappropriate to store files for the configuration.
 This is probably because they are too large. Below is a list of these files.
