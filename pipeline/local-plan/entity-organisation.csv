@@ -927,6 +927,7 @@ local-plan,4220250,4220250,local-authority:LIC
 local-plan,4220707,4220707,local-authority:LIC
 local-plan,4220364,4220366,local-authority:LIF
 local-plan,4220784,4220784,local-authority:LIF
+local-plan,4221236,4221238,local-authority:LIF
 local-plan,4220072,4220072,local-authority:LIN
 local-plan,4220367,4220367,local-authority:LIV
 local-plan,4220785,4220785,local-authority:LIV
@@ -1832,6 +1833,7 @@ plan-timetable,5103845,5103867,local-authority:BOT
 plan-timetable,5100397,5100406,local-authority:BPC
 plan-timetable,5100526,5100529,local-authority:BPC
 plan-timetable,5103868,5103890,local-authority:BPC
+plan-timetable,5112003,5112028,local-authority:BPC
 plan-timetable,5100076,5100076,local-authority:BPL
 plan-timetable,5100387,5100389,local-authority:BPL
 plan-timetable,5103776,5103798,local-authority:BPL
@@ -2889,5 +2891,3 @@ waste-plan,540065,540067,local-planning-group:SWD-WIL
 waste-plan,540108,540109,national-park-authority:Q72617784
 waste-plan,540083,540085,national-park-authority:Q72617988
 waste-plan-boundary,580000,580047,government-organisation:D1342
-plan-timetable,5112003,5112028,local-authority:BPC
-local-plan,4221236,4221238,local-authority:LIF

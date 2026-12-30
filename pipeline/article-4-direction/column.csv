@@ -92,6 +92,9 @@ article-4-direction-area,50001113b5b13d249302bf551ed4d01934e56fbb6aabbdb57622c5d
 article-4-direction-area,50001113b5b13d249302bf551ed4d01934e56fbb6aabbdb57622c5dd181a2fa6,,OBJECTID,reference,,,
 article-4-direction-area,50001113b5b13d249302bf551ed4d01934e56fbb6aabbdb57622c5dd181a2fa6,,DATE_MAK,start-date,,,
 article-4-direction-area,50e7e3aaa409469f02072ac8f5b5e6af38754b6fad2467c44d04057f3460cca4,,gml_id,article-4-direction,,,
+article-4-direction-area,523165497711c58c1a2f9200f9cad79fd2526703608e7d7de1e25a274ed9db2e,,article4d,article-4-direction,2026-12-29,,2026-12-29
+article-4-direction-area,523165497711c58c1a2f9200f9cad79fd2526703608e7d7de1e25a274ed9db2e,,Dev_rights,permitted-development-rights,2026-12-29,,2026-12-29
+article-4-direction-area,523165497711c58c1a2f9200f9cad79fd2526703608e7d7de1e25a274ed9db2e,,Referen,reference,2026-12-29,,2026-12-29
 article-4-direction-area,5ba34502eac50d7e748548ae77fd2d0699ddb3167d23a27895682d8d6ca22229,,DESCRIPTIO,description,,,
 article-4-direction-area,5ba34502eac50d7e748548ae77fd2d0699ddb3167d23a27895682d8d6ca22229,,DEV_TYPE,name,,,
 article-4-direction-area,5ba34502eac50d7e748548ae77fd2d0699ddb3167d23a27895682d8d6ca22229,,INT_ID,notes,,,
@@ -257,6 +260,3 @@ article-4-direction-area,,,Designatio,notes,,,
 article-4-direction-area,,,CODE,reference,,,
 article-4-direction-area,,,geography,reference,,,
 article-4-direction-area,,,START_DATE,start-date,,,
-article-4-direction-area,523165497711c58c1a2f9200f9cad79fd2526703608e7d7de1e25a274ed9db2e,,Referen,reference,2026-12-29,,2026-12-29
-article-4-direction-area,523165497711c58c1a2f9200f9cad79fd2526703608e7d7de1e25a274ed9db2e,,article4d,article-4-direction,2026-12-29,,2026-12-29
-article-4-direction-area,523165497711c58c1a2f9200f9cad79fd2526703608e7d7de1e25a274ed9db2e,,Dev_rights,permitted-development-rights,2026-12-29,,2026-12-29
